@@ -338,6 +338,10 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 .shot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 @media (max-width: 700px) { .shot-grid { grid-template-columns: minmax(0, 1fr); } }
 .shot-grid figure { gap: .45rem; }
+.devices { margin-block: .25rem .5rem; }
+.devices .shot { aspect-ratio: 4 / 3; object-fit: cover; }
+.devices figcaption b { display: block; color: var(--ink); font-weight: 600; }
+.devices .credit { display: block; margin-top: .3rem; font-size: .85em; opacity: .75; }
 .phone-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; width: 100%; max-width: 440px; }
 .phone-shot { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 28px; border: 6px solid var(--ink); box-shadow: var(--shadow); background: #000; }
 .phone-shots figure { gap: .45rem; }
@@ -875,6 +879,16 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
           <h3>Product Overview</h3>
           <p>Our team translated clinical research requirements into a patient-facing mobile application that supports study enrollment, informed consent, medical history collection, remote health monitoring, and secure research data collection.</p>
           <p>The platform integrates Apple HealthKit and Throne's connected uroflow device to capture objective health measurements throughout the study period.</p>
+          <div class="shot-grid devices">
+            <figure>
+              <button class="zoom" type="button" aria-haspopup="dialog"><img class="shot" src="shots/device-apple-watch.jpg" width="900" height="675" loading="lazy" alt="An Apple Watch on a plain background, its screen showing the Move, Exercise and Stand activity rings."></button>
+              <figcaption><b>Apple Watch</b> Worn day and night. Steps, sleep and heart rate flow into Apple Health, and HomeFlow reads them through HealthKit. <span class="credit">Photo: Peter Parkes, CC BY 2.0, via Wikimedia Commons</span></figcaption>
+            </figure>
+            <figure>
+              <button class="zoom" type="button" aria-haspopup="dialog"><img class="shot" src="shots/device-throne.jpg" width="900" height="675" loading="lazy" alt="The Throne sensor, a small white pill-shaped device clipped to the rim of a toilet bowl."></button>
+              <figcaption><b>Throne</b> A small sensor that clips to the toilet rim. It records each void at home, giving flow rate, voided volume and nighttime voids without a clinic visit. <span class="credit">Photo: Throne Science</span></figcaption>
+            </figure>
+          </div>
           <div class="prose">
             <ul>
               <li><b>Enrollment:</b> eligibility screening, informed consent, and HealthKit and device permissions in the app.</li>
@@ -1044,6 +1058,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
           <p>I'm a Stanford undergraduate studying Biomedical Computation and Computer Science, passionate about building technology that improves healthcare.</p>
           <p>I thrive at the intersection of disciplines, working with clinicians, engineers, and business leaders to identify meaningful problems and develop practical solutions. My experience spans artificial intelligence, software engineering, clinical research, product development, and business strategy.</p>
           <p>I'm particularly interested in the entire process of building a product: understanding the problem, defining requirements, evaluating trade-offs, developing the technology, and delivering a solution that creates tangible value.</p>
+          <p>I want to ship products that have real impact, especially in healthcare, and above all build tools that help physicians care for their patients.</p>
         </div>
       </div>
     </div>
