@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Product and engineering case studies by James Kiseung Rhee: the Automation Lab Platform at Pearl Health and HomeFlow, a remote patient monitoring app with Stanford Urology.">
 <title>James Kiseung Rhee — Selected Work</title>
-<meta name="theme-color" content="#F7F9F8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0C1517" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jrhee28.github.io/">
 <meta property="og:title" content="James Kiseung Rhee: Selected Work">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Automation Lab dashboard overview: submission counts and pipeline value by status.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306525C'/%3E%3Ctext x='32' y='44' font-family='Helvetica,Arial,sans-serif' font-size='34' font-weight='700' fill='%23fff' text-anchor='middle'%3EJR%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171717'/%3E%3Ctext x='32' y='44' font-family='Helvetica,Arial,sans-serif' font-size='34' font-weight='700' fill='%23fff' text-anchor='middle'%3EJR%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Hanken+Grotesk:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -24,22 +24,27 @@
 <style>
 /* Layout: case-file editorial. A wide reading column with a narrow margin column for facts; stacks to one column on phones. */
 :root {
-  --paper: #F7F9F8;
+  /* Neutral, after the Vercel DESIGN.md preset: no hue of its own, so the purple and red product screenshots stand alone. */
+  --paper: #FAFAFA;
   --surface: #FFFFFF;
-  --ink: #06525C;
-  --muted: #2F737D;
-  --rule: #D3E0DD;
-  --accent: #06525C;
-  --accent-soft: #DCEBE8;
-  --good: #23784F;
-  --good-soft: #DDF1E6;
-  --warn: #A86A12;
-  --warn-soft: #FBEFD9;
-  --high: #B83A62;
-  --high-soft: #F8E1E9;
-  --mid: #2F6FB5;
-  --mid-soft: #E0ECF8;
-  --shadow: 0 1px 2px rgba(6,82,92,.06), 0 8px 24px rgba(6,82,92,.07);
+  --ink: #171717;
+  --muted: #4D4D4D;
+  --rule: #E5E5E5;
+  --accent: #171717;
+  --accent-soft: #F2F2F2;
+  /* States read by weight, not hue. */
+  --good: #171717;
+  --good-soft: #EBEBEB;
+  --warn: #4D4D4D;
+  --warn-soft: #F2F2F2;
+  --high: #4D4D4D;
+  --high-soft: #F2F2F2;
+  --mid: #5E5E5E;
+  --mid-soft: #E6E6E6;
+  --strong-bg: #171717;
+  --strong-fg: #FFFFFF;
+  --wr1: #171717; --wr2: #333333; --wr3: #4D4D4D; --wr4: #616161; --wr5: #757575;
+  --shadow: 0 1px 1px rgba(0,0,0,.02), 0 2px 2px rgba(0,0,0,.04), 0 8px 16px -4px rgba(0,0,0,.04);
 
   --display: "Newsreader", Georgia, "Times New Roman", serif;
   --body: "Hanken Grotesk", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
@@ -59,20 +64,24 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #0C1517; --surface: #132124; --ink: #E2EFED; --muted: #9CB9B6; --rule: #253A3D;
-    --accent: #7ACFC3; --accent-soft: #12393A;
-    --good: #6CCB98; --good-soft: #14301F; --warn: #E3A94B; --warn-soft: #33260F;
-    --high: #EE8AAB; --high-soft: #3A1826; --mid: #7FB2EE; --mid-soft: #142A44;
-    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+    --paper: #0A0A0A; --surface: #161616; --ink: #EDEDED; --muted: #A1A1A1; --rule: #2A2A2A;
+    --accent: #EDEDED; --accent-soft: #222222;
+    --good: #EDEDED; --good-soft: #2A2A2A; --warn: #C2C2C2; --warn-soft: #1C1C1C;
+    --high: #C2C2C2; --high-soft: #1C1C1C; --mid: #B3B3B3; --mid-soft: #262626;
+    --strong-bg: #EDEDED; --strong-fg: #0A0A0A;
+    --wr1: #EDEDED; --wr2: #CFCFCF; --wr3: #B3B3B3; --wr4: #9A9A9A; --wr5: #858585;
+    --shadow: 0 1px 2px rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.35);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #0C1517; --surface: #132124; --ink: #E2EFED; --muted: #9CB9B6; --rule: #253A3D;
-  --accent: #7ACFC3; --accent-soft: #12393A;
-  --good: #6CCB98; --good-soft: #14301F; --warn: #E3A94B; --warn-soft: #33260F;
-  --high: #EE8AAB; --high-soft: #3A1826; --mid: #7FB2EE; --mid-soft: #142A44;
-  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+  --paper: #0A0A0A; --surface: #161616; --ink: #EDEDED; --muted: #A1A1A1; --rule: #2A2A2A;
+  --accent: #EDEDED; --accent-soft: #222222;
+  --good: #EDEDED; --good-soft: #2A2A2A; --warn: #C2C2C2; --warn-soft: #1C1C1C;
+  --high: #C2C2C2; --high-soft: #1C1C1C; --mid: #B3B3B3; --mid-soft: #262626;
+  --strong-bg: #EDEDED; --strong-fg: #0A0A0A;
+  --wr1: #EDEDED; --wr2: #CFCFCF; --wr3: #B3B3B3; --wr4: #9A9A9A; --wr5: #858585;
+  --shadow: 0 1px 2px rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.35);
   color-scheme: dark;
 }
 
@@ -111,7 +120,7 @@ p { margin: 0; text-wrap: pretty; }
 .hero .wrap { display: grid; gap: 1.5rem; }
 .hero h1 { font-size: var(--step-4); font-weight: 400; letter-spacing: -.025em; line-height: 1; }
 .hero .lede { font-size: clamp(1.15rem, 2.2vw, 1.45rem); line-height: 1.5; max-width: 44ch; color: var(--ink); }
-.hero .lede em { font-style: normal; color: var(--accent); }
+.hero .lede em { font-style: normal; color: var(--ink); font-weight: 500; }
 .hero-meta { display: flex; flex-wrap: wrap; gap: .5rem .6rem; color: var(--muted); font-size: var(--step--1); font-family: var(--mono); }
 
 /* ---------- Work index ---------- */
@@ -205,7 +214,8 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 .wkey { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .3rem .9rem; font-size: .85rem; }
 .wkey span { display: flex; align-items: center; gap: .45rem; }
 .wkey i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex: none; }
-.w1 { background: var(--accent); } .w2 { background: var(--ink); } .w3 { background: var(--mid); } .w4 { background: var(--good); } .w5 { background: var(--warn); }
+.w2 { background: var(--wr1); } .w1 { background: var(--wr2); } .w3 { background: var(--wr3); } .w4 { background: var(--wr4); } .w5 { background: var(--wr5); }
+.wbar { gap: 2px; }
 
 /* Decisions */
 .decisions { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--rule); }
@@ -232,8 +242,8 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
   .tbl td:first-child { width: auto; }
 }
 .pill { display: inline-block; font: 500 .7rem var(--mono); padding: .1rem .45rem; border-radius: 999px; }
-.pill-no { background: var(--high-soft); color: var(--high); }
-.pill-yes { background: var(--good-soft); color: var(--good); }
+.pill-no { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--rule); }
+.pill-yes { background: var(--strong-bg); color: var(--strong-fg); }
 
 /* Dashboard mock */
 .mockwrap { background: linear-gradient(180deg, var(--accent-soft), transparent 85%); border-radius: 14px; padding: clamp(1rem, 3vw, 2rem); display: grid; gap: 1rem; }
@@ -254,9 +264,9 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 .metric { display: grid; gap: .15rem; }
 .metric small { font: 500 .68rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .badge { font: 600 .78rem var(--body); padding: .15rem .55rem; border-radius: 6px; justify-self: start; }
-.b-low { background: var(--good-soft); color: var(--good); }
+.b-low { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--rule); }
 .b-mid { background: var(--mid-soft); color: var(--mid); }
-.b-high { background: var(--high-soft); color: var(--high); }
+.b-high { background: var(--strong-bg); color: var(--strong-fg); }
 .roi { font: 700 1rem var(--body); color: var(--good); font-variant-numeric: tabular-nums; }
 .dmeta { font-size: .8rem; color: var(--muted); }
 .minitiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
@@ -1068,7 +1078,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
         <div class="prose">
           <p>I'm a Stanford undergraduate studying Biomedical Computation and Computer Science, passionate about building technology that improves healthcare.</p>
           <p>I work with clinicians, engineers, and business leaders to find meaningful problems and build practical solutions. My experience spans artificial intelligence, software engineering, clinical research, product development, and business strategy.</p>
-          <p>I'm particularly interested in the entire process of building a product: understanding the problem, defining requirements, evaluating trade-offs, developing the technology, and delivering a solution that creates tangible value. Above all, I want to ship tools that help physicians care for their patients.</p>
+          <p>I'm particularly interested in the entire process of building a product: understanding the problem, defining requirements, evaluating trade-offs, developing the technology, and delivering a solution that creates tangible value. Above all, I want to ship tools that help physicians care for their patients: products that extend physicians' reach, skill and efficiency, not replace them.</p>
         </div>
       </div>
     </div>
