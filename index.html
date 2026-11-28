@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Product and engineering case studies by James Kiseung Rhee: the Automation Lab Platform at Pearl Health and HomeFlow, a remote patient monitoring app with Stanford Urology.">
 <title>James Kiseung Rhee — Selected Work</title>
-<meta name="theme-color" content="#F3F5F8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E121A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F9F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1517" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jrhee28.github.io/">
 <meta property="og:title" content="James Kiseung Rhee: Selected Work">
@@ -16,21 +16,21 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Automation Lab dashboard overview: submission counts and pipeline value by status.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232D4BD8'/%3E%3Ctext x='32' y='44' font-family='Helvetica,Arial,sans-serif' font-size='34' font-weight='700' fill='%23fff' text-anchor='middle'%3EJR%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306525C'/%3E%3Ctext x='32' y='44' font-family='Helvetica,Arial,sans-serif' font-size='34' font-weight='700' fill='%23fff' text-anchor='middle'%3EJR%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Hanken+Grotesk:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
 <script>document.documentElement.classList.add('js');</script>
 <style>
 /* Layout: case-file editorial. A wide reading column with a narrow margin column for facts; stacks to one column on phones. */
 :root {
-  --paper: #F3F5F8;
+  --paper: #F7F9F8;
   --surface: #FFFFFF;
-  --ink: #131A27;
-  --muted: #586276;
-  --rule: #D7DCE5;
-  --accent: #2D4BD8;
-  --accent-soft: #E4E9FC;
+  --ink: #06525C;
+  --muted: #2F737D;
+  --rule: #D3E0DD;
+  --accent: #06525C;
+  --accent-soft: #DCEBE8;
   --good: #23784F;
   --good-soft: #DDF1E6;
   --warn: #A86A12;
@@ -39,10 +39,10 @@
   --high-soft: #F8E1E9;
   --mid: #2F6FB5;
   --mid-soft: #E0ECF8;
-  --shadow: 0 1px 2px rgba(19,26,39,.06), 0 8px 24px rgba(19,26,39,.06);
+  --shadow: 0 1px 2px rgba(6,82,92,.06), 0 8px 24px rgba(6,82,92,.07);
 
-  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  --body: "Instrument Sans", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  --display: "Newsreader", Georgia, "Times New Roman", serif;
+  --body: "Hanken Grotesk", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --step--1: .8125rem;
@@ -59,8 +59,8 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #0E121A; --surface: #161C27; --ink: #E6EAF2; --muted: #98A2B6; --rule: #2A3242;
-    --accent: #8EA4FF; --accent-soft: #1D2647;
+    --paper: #0C1517; --surface: #132124; --ink: #E2EFED; --muted: #9CB9B6; --rule: #253A3D;
+    --accent: #7ACFC3; --accent-soft: #12393A;
     --good: #6CCB98; --good-soft: #14301F; --warn: #E3A94B; --warn-soft: #33260F;
     --high: #EE8AAB; --high-soft: #3A1826; --mid: #7FB2EE; --mid-soft: #142A44;
     --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
@@ -68,8 +68,8 @@
   }
 }
 :root[data-theme="dark"] {
-  --paper: #0E121A; --surface: #161C27; --ink: #E6EAF2; --muted: #98A2B6; --rule: #2A3242;
-  --accent: #8EA4FF; --accent-soft: #1D2647;
+  --paper: #0C1517; --surface: #132124; --ink: #E2EFED; --muted: #9CB9B6; --rule: #253A3D;
+  --accent: #7ACFC3; --accent-soft: #12393A;
   --good: #6CCB98; --good-soft: #14301F; --warn: #E3A94B; --warn-soft: #33260F;
   --high: #EE8AAB; --high-soft: #3A1826; --mid: #7FB2EE; --mid-soft: #142A44;
   --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
@@ -109,7 +109,7 @@ p { margin: 0; text-wrap: pretty; }
 /* ---------- Hero ---------- */
 .hero { padding-block: clamp(3rem, 9vw, 6.5rem) clamp(2rem, 5vw, 3.5rem); }
 .hero .wrap { display: grid; gap: 1.5rem; }
-.hero h1 { font-size: var(--step-4); font-weight: 800; letter-spacing: -.035em; line-height: .95; }
+.hero h1 { font-size: var(--step-4); font-weight: 400; letter-spacing: -.025em; line-height: 1; }
 .hero .lede { font-size: clamp(1.15rem, 2.2vw, 1.45rem); line-height: 1.5; max-width: 44ch; color: var(--ink); }
 .hero .lede em { font-style: normal; color: var(--accent); }
 .hero-meta { display: flex; flex-wrap: wrap; gap: .5rem .6rem; color: var(--muted); font-size: var(--step--1); font-family: var(--mono); }
@@ -129,11 +129,11 @@ p { margin: 0; text-wrap: pretty; }
 .index-row:active { transform: scale(.985); }
 .index-row:focus-visible .index-title { color: var(--accent); }
 @media (hover: hover) and (pointer: fine) {
-  .index-row:hover .index-title { color: var(--accent); }
+  .index-row:hover .index-title { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
   .index-row:hover .arrow { transform: translateY(3px); }
 }
 .index-no { font-family: var(--mono); font-size: var(--step--1); color: var(--muted); }
-.index-title { font-family: var(--display); font-weight: 700; font-size: var(--step-2); line-height: 1.15; letter-spacing: -.02em; transition: color 150ms ease; }
+.index-title { font-family: var(--display); font-weight: 500; font-size: var(--step-2); line-height: 1.15; letter-spacing: -.02em; transition: color 150ms ease; }
 .index-sub { color: var(--muted); font-size: .95rem; }
 .arrow { font-family: var(--mono); color: var(--accent); transition: transform 200ms var(--ease-out); justify-self: end; }
 @media (max-width: 760px) {
@@ -145,7 +145,7 @@ p { margin: 0; text-wrap: pretty; }
 /* ---------- Case study ---------- */
 .case { padding-block: clamp(3rem, 7vw, 5.5rem); border-top: 1px solid var(--rule); }
 .case-head { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 5vw, 3rem); }
-.case-head h2 { font-weight: 800; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.02; letter-spacing: -.03em; }
+.case-head h2 { font-weight: 400; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.02; letter-spacing: -.03em; }
 .case-head .lede { font-size: var(--step-1); line-height: 1.5; max-width: 40ch; color: var(--muted); }
 
 .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
@@ -160,7 +160,7 @@ p { margin: 0; text-wrap: pretty; }
 
 .body { display: grid; gap: clamp(2.5rem, 5vw, 3.5rem); min-width: 0; }
 .section { display: grid; gap: 1rem; min-width: 0; }
-.section h3 { font-size: var(--step-2); font-weight: 700; letter-spacing: -.02em; }
+.section h3 { font-size: var(--step-2); font-weight: 500; letter-spacing: -.02em; }
 .section > p, .section .prose { max-width: 65ch; }
 .prose { display: grid; gap: .9rem; }
 .prose ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .45rem; }
@@ -211,7 +211,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 .decisions { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--rule); }
 .decisions li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 1.5rem; padding-block: 1.25rem; border-bottom: 1px solid var(--rule); }
 @media (max-width: 700px) { .decisions li { grid-template-columns: minmax(0, 1fr); gap: .5rem; } }
-.decisions h4 { font-size: 1.1rem; font-weight: 700; letter-spacing: -.005em; }
+.decisions h4 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.005em; }
 .decisions .why { font-size: .97rem; display: grid; gap: .5rem; }
 .decisions .why .k { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: .35rem; }
 
@@ -241,15 +241,15 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 .dash-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; }
 @media (max-width: 700px) { .dash-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dash-stats .kpi:last-child { grid-column: span 2; } }
 .kpi { background: var(--surface); border-radius: 10px; padding: .7rem .8rem; box-shadow: var(--shadow); display: grid; gap: .1rem; }
-.kpi b { font: 700 1.35rem var(--display); font-variant-numeric: tabular-nums; }
+.kpi b { font: 700 1.35rem var(--body); font-variant-numeric: tabular-nums; }
 .kpi small { font-size: .75rem; color: var(--muted); }
 .kpi.flag { outline: 1.5px solid var(--warn); }
 .dcard { background: var(--surface); border-radius: 12px; box-shadow: var(--shadow); padding: 1.1rem 1.2rem; display: grid; gap: .9rem; }
 .dcard-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1rem; align-items: flex-start; }
-.dcard-title { font: 700 1.25rem var(--display); }
+.dcard-title { font: 700 1.2rem var(--body); }
 .dcard-badges { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
 .status { font: 600 .78rem var(--body); padding: .3rem .7rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
-.prio { font: 800 .95rem var(--display); color: var(--good); }
+.prio { font: 800 .95rem var(--body); color: var(--good); }
 .metrics { display: flex; flex-wrap: wrap; gap: .9rem 1.6rem; }
 .metric { display: grid; gap: .15rem; }
 .metric small { font: 500 .68rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
@@ -257,7 +257,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 .b-low { background: var(--good-soft); color: var(--good); }
 .b-mid { background: var(--mid-soft); color: var(--mid); }
 .b-high { background: var(--high-soft); color: var(--high); }
-.roi { font: 700 1rem var(--display); color: var(--good); font-variant-numeric: tabular-nums; }
+.roi { font: 700 1rem var(--body); color: var(--good); font-variant-numeric: tabular-nums; }
 .dmeta { font-size: .8rem; color: var(--muted); }
 .minitiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
 .mt { border: 1px solid var(--rule); border-radius: 8px; padding: .5rem .7rem; font-size: .88rem; display: grid; }
@@ -277,7 +277,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 /* Version timeline */
 .versions { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; position: relative; }
 .versions li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 1rem; padding-block: .85rem; border-bottom: 1px solid var(--rule); }
-.versions .v { font: 700 1.15rem var(--display); color: var(--accent); }
+.versions .v { font: 700 1.15rem var(--body); color: var(--accent); }
 .versions b { font-weight: 600; }
 .versions p { font-size: .95rem; color: var(--muted); margin-top: .15rem; }
 
@@ -285,7 +285,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 .outcome { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 @media (max-width: 760px) { .outcome { grid-template-columns: minmax(0, 1fr); } }
 .outcome > div { border-top: 2px solid var(--ink); padding-top: .8rem; display: grid; gap: .3rem; align-content: start; }
-.outcome b { font: 800 clamp(1.45rem, 2.6vw, 2rem) var(--display); letter-spacing: -.02em; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.outcome b { font: 500 clamp(1.45rem, 2.6vw, 2rem) var(--display); letter-spacing: -.02em; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .outcome span { font-size: .93rem; color: var(--muted); }
 
 .next { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1.1rem 1.25rem; display: grid; gap: .5rem; }
@@ -299,10 +299,10 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
   padding: 1.1rem .9rem 1.3rem; display: grid; gap: .7rem; box-shadow: var(--shadow); position: relative;
 }
 .notch { width: 92px; height: 24px; background: var(--ink); border-radius: 0 0 14px 14px; justify-self: center; margin-top: -1.1rem; }
-.ph-hello { font: 800 1.35rem var(--display); }
+.ph-hello { font: 800 1.35rem var(--body); }
 .ph-card { background: var(--surface); border-radius: 16px; padding: .8rem .9rem; display: grid; gap: .35rem; box-shadow: 0 1px 2px rgba(19,26,39,.06); }
 .ph-card small { font-size: .7rem; color: var(--muted); }
-.ph-card b { font: 700 1.05rem var(--display); }
+.ph-card b { font: 700 1.05rem var(--body); }
 .ph-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
 .tl { height: 6px; border-radius: 3px; background: var(--rule); position: relative; margin-top: .3rem; }
 .tl i { position: absolute; left: 0; top: 0; bottom: 0; width: 46%; background: var(--accent); border-radius: 3px; }
@@ -326,7 +326,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 .ring-val { fill: none; stroke: var(--good); stroke-width: 8; stroke-linecap: round; }
 
 .notif { background: var(--surface); border-radius: 18px; padding: .85rem 1rem; box-shadow: var(--shadow); display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: .75rem; max-width: 420px; }
-.notif .ic { width: 38px; height: 38px; border-radius: 9px; background: var(--accent); display: grid; place-items: center; color: var(--surface); font: 800 .95rem var(--display); }
+.notif .ic { width: 38px; height: 38px; border-radius: 9px; background: var(--accent); display: grid; place-items: center; color: var(--surface); font: 800 .95rem var(--body); }
 .notif .top { display: flex; justify-content: space-between; gap: .5rem; font-size: .72rem; color: var(--muted); }
 .notif b { font-size: .92rem; }
 .notif p { font-size: .86rem; line-height: 1.4; }
@@ -371,7 +371,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 /* ---------- About / footer ---------- */
 .about { padding-block: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); }
 .about .grid2 p { max-width: 60ch; }
-.about h2 { font-size: var(--step-3); font-weight: 800; letter-spacing: -.025em; margin-bottom: 1rem; }
+.about h2 { font-size: var(--step-3); font-weight: 400; letter-spacing: -.025em; margin-bottom: 1rem; }
 .foot { padding-block: 2rem 3rem; color: var(--muted); font-size: var(--step--1); font-family: var(--mono); }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
 
@@ -453,7 +453,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 .topbar.is-shown::after { opacity: 1; }
 .topbar-in { display: flex; align-items: center; justify-content: space-between; gap: .75rem; height: 52px; }
 .hero-meta span:not(:last-child)::after { content: "·"; margin-left: .6rem; }
-.tb-name { font: 700 1rem/1 var(--display); letter-spacing: -.015em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.tb-name { font: 600 1.05rem/1 var(--display); letter-spacing: -.015em; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .tb-links { display: flex; gap: .15rem; }
 .tb-links a {
   font: 500 .76rem/1 var(--mono); letter-spacing: .02em; color: var(--muted); text-decoration: none; white-space: nowrap;
@@ -508,7 +508,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
   <div class="wrap">
     <p class="eyebrow">Selected work · 2026</p>
     <h1>James Kiseung Rhee</h1>
-    <p class="lede">I'm a Stanford student studying Biomedical Computation and Computer Science. I work across engineering, product, and strategy to solve complex problems, <em>with a particular interest in applying AI and technology to healthcare.</em></p>
+    <p class="lede">I'm a Stanford student studying Biomedical Computation and Computer Science. I work across engineering, product, and strategy, <em>with a focus on applying AI and technology to healthcare.</em></p>
     <p class="hero-meta"><span>Stanford University</span><span>AI &amp; Engineering</span><span>Product &amp; Strategy</span><span>Healthcare</span></p>
   </div>
 </header>
@@ -545,7 +545,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
     <div class="case-head">
       <p class="eyebrow">01 · Pearl Health · Automation Lab</p>
       <h2>Automation Lab Platform</h2>
-      <p class="lede">An end-to-end automation management platform that enables Pearl Health to identify, evaluate, prioritize, and execute automation initiatives across the organization. The platform integrates AI-powered intake, financial modeling, risk assessment, and project management into a centralized system.</p>
+      <p class="lede">An internal platform where Pearl Health collects, scores and ranks automation ideas from every department. It combines AI-assisted intake, financial modeling, risk assessment and project tracking in one place.</p>
     </div>
 
     <figure class="lead-shot">
@@ -558,8 +558,8 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 
         <section class="section">
           <h3>Problem &amp; Opportunity</h3>
-          <p>As Pearl Health expanded its investment in AI and automation, it needed a scalable framework for identifying operational inefficiencies and determining which initiatives to pursue. The existing submission process was fragmented across multiple tools, and inconsistent ROI assessments made it difficult to objectively evaluate opportunities across departments.</p>
-          <p>I set out to streamline the submission process while building a standardized framework for evaluating business impact, technical feasibility, and resource allocation.</p>
+          <p>As Pearl Health invested more in AI and automation, it needed a consistent way to decide which ideas to pursue. Submitting an idea meant using several tools, and ROI was estimated differently each time, so ideas from different departments couldn't be compared.</p>
+          <p>I set out to make submission a single step and to evaluate every idea on the same terms: business impact, technical feasibility and cost.</p>
           <div class="compare">
             <div class="before">
               <h4>Before</h4>
@@ -584,7 +584,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 
         <section class="section">
           <h3>System Architecture</h3>
-          <p>I designed an automated pipeline leveraging Pearl Health's existing technology infrastructure. The architecture minimizes operational overhead, eliminates manual data transfers, and avoids introducing additional vendors or data security risks.</p>
+          <p>I built the pipeline on infrastructure Pearl Health already had, so no data is copied by hand and no new vendor is added.</p>
           <figure class="pipeline">
             <div class="scroll">
               <div class="diagram">
@@ -670,7 +670,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 
         <section class="section">
           <h3>Evaluation &amp; Prioritization Framework</h3>
-          <p>A central challenge was developing a consistent methodology for evaluating automation opportunities across different business functions. I designed a standardized financial model that translates operational inputs into comparable estimates of cost savings, revenue generation, implementation costs, and payback periods.</p>
+          <p>Ideas from different teams needed one yardstick. I designed a financial model that turns operational inputs into comparable estimates of savings, revenue, implementation cost and payback.</p>
           <p>Every dollar figure comes from the submitter's own answers: volume, minutes per task, people involved, rework rate. A salary band converts to an hourly rate with fixed arithmetic, so two ideas from different teams are priced the same way.</p>
           <div class="score-grid">
             <div class="score">
@@ -773,7 +773,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 
         <section class="section">
           <h3>Platform Design</h3>
-          <p>I designed and developed a centralized interface that supports both organizational visibility and project execution. The platform enables stakeholders to evaluate opportunities through standardized metrics, while Automation Lab members can manage ownership, dependencies, timelines, financial estimates, and project status within the same environment.</p>
+          <p>One interface serves two audiences. Everyone can browse and compare ideas on the same metrics, and Automation Lab members manage owners, dependencies, timelines, estimates and status in the same place.</p>
           <figure>
             <button class="zoom" type="button" aria-haspopup="dialog"><img class="shot" src="shots/dash-submissions.jpg" width="1800" height="1250" alt="Submissions tab: a faceted filter sidebar with live counts beside ranked project cards showing urgency, risk, ROI, priority, owner and next due date."></button>
             <figcaption>The Submissions tab. Filters show live counts, and each card leads with urgency, risk, ROI and priority. A missing due date turns amber with "Add a date".</figcaption>
@@ -813,7 +813,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 
         <section class="section">
           <h3>Product Development</h3>
-          <p>I iteratively developed the platform, refining its intake process, financial models, prioritization methodology, and user experience. Each iteration addressed limitations in the previous design while balancing business requirements, technical feasibility, and usability.</p>
+          <p>Each version fixed the biggest limitation of the one before it.</p>
           <ol class="versions">
             <li><span class="v">v2</span><div><b>Structured intake</b><p>A guided Claude conversation produces a consistent intake form.</p></div></li>
             <li><span class="v">v3</span><div><b>Real taxonomies</b><p>Department, bottleneck type, data source, systems touched and more, so ideas can be filtered.</p></div></li>
@@ -844,7 +844,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 
       <aside>
         <dl class="facts">
-          <div><dt>Role</dt><dd><span class="role-title">Product Management &amp; Full-Stack Engineering</span>Owned the end-to-end product lifecycle, including requirements definition, financial modeling, system architecture, interface design, and technical implementation.</dd></div>
+          <div><dt>Role</dt><dd><span class="role-title">Product Management &amp; Full-Stack Engineering</span>Owned it end to end: requirements, financial model, architecture, interface design and implementation.</dd></div>
           <div><dt>Where</dt><dd>Pearl Health, Automation Lab</dd></div>
           <div><dt>When</dt><dd>2026</dd></div>
           <div><dt>Users</dt><dd>Employees submitting ideas, the working group ranking them, and the Lab building them</dd></div>
@@ -862,7 +862,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
     <div class="case-head">
       <p class="eyebrow">02 · Stanford Urology · Project Manager</p>
       <h2>HomeFlow — Remote Patient Monitoring</h2>
-      <p class="lede">A remote patient monitoring application developed in collaboration with Stanford Medicine to evaluate the effectiveness of surgical interventions for benign prostatic hyperplasia (BPH). The application integrates wearable technology and connected medical devices to collect longitudinal patient health data before and after surgery.</p>
+      <p class="lede">An iOS app, built with Stanford Medicine, for measuring how well surgery for benign prostatic hyperplasia (BPH) works. It collects health data from a wearable and a connected uroflow device before and after surgery.</p>
     </div>
 
     <div class="lead-shot">
@@ -883,14 +883,13 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 
         <section class="section">
           <h3>Clinical Problem</h3>
-          <p>Traditional assessments of BPH surgical outcomes rely on periodic clinical measurements and patient-reported symptom questionnaires. These methods provide limited insight into patients' daily urinary function, physical activity, and sleep outside the clinical setting.</p>
-          <p>HomeFlow was developed to address this limitation by integrating objective, longitudinal health measurements into the surgical outcomes research process.</p>
+          <p>BPH surgery outcomes are usually judged from occasional clinic measurements and symptom questionnaires. Neither shows a patient's daily urinary function, activity or sleep at home.</p>
+          <p>HomeFlow adds continuous, objective measurements to the outcomes research.</p>
         </section>
 
         <section class="section">
           <h3>Product Overview</h3>
-          <p>Our team translated clinical research requirements into a patient-facing mobile application that supports study enrollment, informed consent, medical history collection, remote health monitoring, and secure research data collection.</p>
-          <p>The platform integrates Apple HealthKit and Throne's connected uroflow device to capture objective health measurements throughout the study period.</p>
+          <p>Our team turned the study's research requirements into a patient app covering enrollment, consent, medical history and remote monitoring. Its measurements come from two devices.</p>
           <div class="shot-grid devices">
             <figure>
               <button class="zoom" type="button" aria-haspopup="dialog"><img class="shot" src="shots/device-apple-watch.jpg" width="900" height="675" loading="lazy" alt="An Apple Watch on a plain background, its screen showing the Move, Exercise and Stand activity rings."></button>
@@ -952,17 +951,17 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
             <div>
               <span class="loc">Firebase sign-in</span>
               <h4>Authentication &amp; Account Management</h4>
-              <p>Developed the application's authentication infrastructure using Firebase, implementing secure account creation, sign-in, and session management through a modular backend architecture.</p>
+              <p>Built account creation, sign-in and session handling on Firebase, behind the app's existing backend interface.</p>
             </div>
             <div>
               <span class="loc">48-hour sync reminders</span>
               <h4>Patient Adherence &amp; Data Monitoring</h4>
-              <p>Engineered an automated monitoring system that identifies gaps in wearable and uroflow data collection and delivers device-specific reminders to support patient adherence and research data completeness.</p>
+              <p>Detects gaps in Apple Watch and Throne data and sends a reminder for the specific device that stopped reporting.</p>
             </div>
             <div>
               <span class="loc">Home screen redesign</span>
               <h4>Patient Experience &amp; Data Visualization</h4>
-              <p>Redesigned the patient-facing dashboard around the surgical research timeline, integrating health metrics, urinary flow visualizations, and study milestones into a cohesive interface.</p>
+              <p>Redesigned the home screen around the patient's surgery timeline, with health metrics, flow charts and study milestones.</p>
             </div>
           </div>
         </section>
@@ -991,7 +990,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
                 <p style="color:var(--muted);font-size:.95rem;max-width:44ch">The notification copy is from the shipped app. Each device gets its own reminder, so the patient knows exactly which one to fix.</p>
               </div>
             </div>
-            <figcaption>The home screen (shown above, running in the iOS simulator) opens on where the patient is in the study, surgery date and timeline, before the data, because orientation is what a patient checks first. No study data is loaded in the simulator, so the uroflow and activity modules show their empty states.</figcaption>
+            <figcaption>The home screen leads with where the patient is in the study (surgery date and timeline), since that is what patients check first. The simulator has no study data, so the uroflow and activity modules show their empty states.</figcaption>
           </figure>
         </section>
 
@@ -1049,7 +1048,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 
       <aside>
         <dl class="facts">
-          <div><dt>Role</dt><dd><span class="role-title">Product Management &amp; Mobile Engineering</span>Collaborated with physicians, clinical researchers, and engineers to translate clinical objectives into product requirements and technical solutions. Owned the development of authentication infrastructure, patient adherence systems, and the patient-facing dashboard redesign.</dd></div>
+          <div><dt>Role</dt><dd><span class="role-title">Product Management &amp; Mobile Engineering</span>Worked with physicians, clinical researchers and engineers to turn clinical goals into product requirements. Owned authentication, adherence reminders and the home screen redesign.</dd></div>
           <div><dt>Team</dt><dd>Stream Team, Stanford CS 342</dd></div>
           <div><dt>When</dt><dd>Jan – Mar 2026</dd></div>
           <div><dt>Users</dt><dd>BPH patients before and after surgery; clinical researchers</dd></div>
@@ -1068,9 +1067,8 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
         <h2>About</h2>
         <div class="prose">
           <p>I'm a Stanford undergraduate studying Biomedical Computation and Computer Science, passionate about building technology that improves healthcare.</p>
-          <p>I thrive at the intersection of disciplines, working with clinicians, engineers, and business leaders to identify meaningful problems and develop practical solutions. My experience spans artificial intelligence, software engineering, clinical research, product development, and business strategy.</p>
-          <p>I'm particularly interested in the entire process of building a product: understanding the problem, defining requirements, evaluating trade-offs, developing the technology, and delivering a solution that creates tangible value.</p>
-          <p>I want to ship products that have real impact, especially in healthcare, and above all build tools that help physicians care for their patients.</p>
+          <p>I work with clinicians, engineers, and business leaders to find meaningful problems and build practical solutions. My experience spans artificial intelligence, software engineering, clinical research, product development, and business strategy.</p>
+          <p>I'm particularly interested in the entire process of building a product: understanding the problem, defining requirements, evaluating trade-offs, developing the technology, and delivering a solution that creates tangible value. Above all, I want to ship tools that help physicians care for their patients.</p>
         </div>
       </div>
     </div>
