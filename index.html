@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Product design and engineering case studies by James Rhee: Automation Lab Dashboard (Pearl Health) and HomeFlow (Stanford CS 342).">
+<title>James Rhee — Selected Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: case-file editorial. A wide reading column with a narrow margin column for facts; stacks to one column on phones. */
+:root {
+  --paper: #F3F5F8;
+  --surface: #FFFFFF;
+  --ink: #131A27;
+  --muted: #586276;
+  --rule: #D7DCE5;
+  --accent: #2D4BD8;
+  --accent-soft: #E4E9FC;
+  --good: #23784F;
+  --good-soft: #DDF1E6;
+  --warn: #A86A12;
+  --warn-soft: #FBEFD9;
+  --high: #B83A62;
+  --high-soft: #F8E1E9;
+  --mid: #2F6FB5;
+  --mid-soft: #E0ECF8;
+  --shadow: 0 1px 2px rgba(19,26,39,.06), 0 8px 24px rgba(19,26,39,.06);
+
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Instrument Sans", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --step--1: .8125rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.625rem;
+  --step-3: 2.25rem;
+  --step-4: clamp(2.75rem, 7vw, 5.25rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0E121A; --surface: #161C27; --ink: #E6EAF2; --muted: #98A2B6; --rule: #2A3242;
+    --accent: #8EA4FF; --accent-soft: #1D2647;
+    --good: #6CCB98; --good-soft: #14301F; --warn: #E3A94B; --warn-soft: #33260F;
+    --high: #EE8AAB; --high-soft: #3A1826; --mid: #7FB2EE; --mid-soft: #142A44;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0E121A; --surface: #161C27; --ink: #E6EAF2; --muted: #98A2B6; --rule: #2A3242;
+  --accent: #8EA4FF; --accent-soft: #1D2647;
+  --good: #6CCB98; --good-soft: #14301F; --warn: #E3A94B; --warn-soft: #33260F;
+  --high: #EE8AAB; --high-soft: #3A1826; --mid: #7FB2EE; --mid-soft: #142A44;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3, h4 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.1; letter-spacing: -.015em; }
+p { margin: 0; }
+.mono { font-family: var(--mono); font-size: .86em; }
+.eyebrow {
+  font-family: var(--mono); font-size: var(--step--1); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted);
+}
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Hero ---------- */
+.hero { padding-block: clamp(3rem, 9vw, 6.5rem) clamp(2rem, 5vw, 3.5rem); }
+.hero .wrap { display: grid; gap: 1.5rem; }
+.hero h1 { font-size: var(--step-4); font-weight: 800; letter-spacing: -.035em; line-height: .95; }
+.hero .lede { font-size: clamp(1.2rem, 2.4vw, 1.55rem); line-height: 1.45; max-width: 34ch; color: var(--ink); }
+.hero .lede em { font-style: normal; color: var(--accent); }
+.hero-meta { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; color: var(--muted); font-size: var(--step--1); font-family: var(--mono); }
+
+/* ---------- Work index ---------- */
+.index { padding-block: 0 clamp(3rem, 7vw, 5rem); }
+.index-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.index-list li { border-bottom: 1px solid var(--rule); }
+.index-row {
+  display: grid; grid-template-columns: 3.5rem minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) 2rem;
+  gap: 1rem; align-items: baseline; padding-block: 1.25rem;
+  color: inherit; text-decoration: none;
+}
+.index-row:hover .index-title { color: var(--accent); }
+.index-row:hover .arrow { transform: translateY(3px); }
+.index-no { font-family: var(--mono); font-size: var(--step--1); color: var(--muted); }
+.index-title { font-family: var(--display); font-weight: 700; font-size: var(--step-2); line-height: 1.15; transition: color .15s; }
+.index-sub { color: var(--muted); font-size: .95rem; }
+.arrow { font-family: var(--mono); color: var(--accent); transition: transform .15s; justify-self: end; }
+@media (max-width: 760px) {
+  .index-row { grid-template-columns: 2.5rem minmax(0, 1fr) 1.5rem; }
+  .index-row .index-sub { grid-column: 2; }
+  .index-row .arrow { grid-row: 1; grid-column: 3; }
+}
+
+/* ---------- Case study ---------- */
+.case { padding-block: clamp(3rem, 7vw, 5.5rem); border-top: 1px solid var(--rule); }
+.case-head { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 5vw, 3rem); }
+.case-head h2 { font-size: var(--step-3); font-weight: 800; font-size: clamp(2.25rem, 5vw, 3.5rem); }
+.case-head .lede { font-size: var(--step-1); line-height: 1.5; max-width: 40ch; color: var(--muted); }
+
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+@media (max-width: 900px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+
+.facts { display: grid; gap: 1.1rem; padding: 1.25rem 0 0; border-top: 2px solid var(--ink); font-size: .95rem; }
+.facts dt { font-family: var(--mono); font-size: var(--step--1); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: .2rem; }
+.facts dd { margin: 0; }
+.facts .tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+.tag { font-family: var(--mono); font-size: .75rem; padding: .15rem .5rem; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink); background: var(--surface); }
+@media (min-width: 901px) { .facts { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1.5rem); } }
+
+.body { display: grid; gap: clamp(2.5rem, 5vw, 3.5rem); min-width: 0; }
+.section { display: grid; gap: 1rem; min-width: 0; }
+.section h3 { font-size: var(--step-2); font-weight: 700; }
+.section > p, .section .prose { max-width: 65ch; }
+.prose { display: grid; gap: .9rem; }
+.prose ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .45rem; }
+
+/* Before / after */
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 640px) { .compare { grid-template-columns: minmax(0, 1fr); } }
+.compare > div { padding: 1.25rem; border-radius: 10px; display: grid; gap: .75rem; align-content: start; }
+.before { background: var(--surface); border: 1px dashed var(--rule); }
+.after { background: var(--accent-soft); border: 1px solid transparent; }
+.compare h4 { font-size: 1rem; font-family: var(--mono); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+.compare ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; font-size: .97rem; }
+
+/* Figures */
+figure { margin: 0; display: grid; gap: .6rem; min-width: 0; }
+figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; }
+.diagram { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1rem; min-width: 760px; }
+.diagram svg { display: block; width: 100%; height: auto; }
+.d-box { fill: var(--paper); stroke: var(--rule); stroke-width: 1.2; }
+.d-box-strong { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2; }
+.d-box-warn { fill: var(--warn-soft); stroke: var(--warn); stroke-width: 1.2; }
+.d-title { fill: var(--ink); font: 600 14px var(--body); }
+.d-sub { fill: var(--muted); font: 400 11.5px var(--body); }
+.d-label { fill: var(--muted); font: 500 10.5px var(--mono); letter-spacing: .03em; }
+.d-line { stroke: var(--muted); stroke-width: 1.3; fill: none; }
+.d-line-dash { stroke: var(--warn); stroke-width: 1.3; fill: none; stroke-dasharray: 4 4; }
+.d-arrow { fill: var(--muted); }
+.d-arrow-warn { fill: var(--warn); }
+
+/* Scoring */
+.score-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 760px) { .score-grid { grid-template-columns: minmax(0, 1fr); } }
+.score { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1.1rem; display: grid; gap: .55rem; align-content: start; }
+.score h4 { font-size: 1.05rem; }
+.score p { font-size: .93rem; color: var(--muted); }
+.formula { font-family: var(--mono); font-size: .78rem; line-height: 1.55; background: var(--paper); border-radius: 6px; padding: .6rem .7rem; color: var(--ink); overflow-x: auto; white-space: pre; }
+.weights { display: grid; gap: .5rem; }
+.wbar { display: flex; height: 28px; border-radius: 6px; overflow: hidden; }
+.wbar span { display: flex; align-items: center; justify-content: center; font: 500 .72rem var(--mono); color: var(--surface); }
+.wkey { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .3rem .9rem; font-size: .85rem; }
+.wkey span { display: flex; align-items: center; gap: .45rem; }
+.wkey i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex: none; }
+.w1 { background: var(--accent); } .w2 { background: var(--ink); } .w3 { background: var(--mid); } .w4 { background: var(--good); } .w5 { background: var(--warn); }
+
+/* Decisions */
+.decisions { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.decisions li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 1.5rem; padding-block: 1.25rem; border-bottom: 1px solid var(--rule); }
+@media (max-width: 700px) { .decisions li { grid-template-columns: minmax(0, 1fr); gap: .5rem; } }
+.decisions h4 { font-size: 1.1rem; font-weight: 700; }
+.decisions .why { font-size: .97rem; display: grid; gap: .5rem; }
+.decisions .why .k { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: .35rem; }
+
+/* Rejected options table */
+.tbl { width: 100%; border-collapse: collapse; font-size: .93rem; min-width: 560px; }
+.tbl th, .tbl td { text-align: left; padding: .7rem .8rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.tbl th { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.tbl tr.chosen td { background: var(--good-soft); }
+.tbl td:first-child { font-weight: 600; width: 34%; }
+.pill { display: inline-block; font: 500 .7rem var(--mono); padding: .1rem .45rem; border-radius: 999px; }
+.pill-no { background: var(--high-soft); color: var(--high); }
+.pill-yes { background: var(--good-soft); color: var(--good); }
+
+/* Dashboard mock */
+.mockwrap { background: linear-gradient(180deg, var(--accent-soft), transparent 85%); border-radius: 14px; padding: clamp(1rem, 3vw, 2rem); display: grid; gap: 1rem; }
+.mock-label { font-family: var(--mono); font-size: .72rem; color: var(--muted); letter-spacing: .05em; }
+.dash-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; }
+@media (max-width: 700px) { .dash-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dash-stats .kpi:last-child { grid-column: span 2; } }
+.kpi { background: var(--surface); border-radius: 10px; padding: .7rem .8rem; box-shadow: var(--shadow); display: grid; gap: .1rem; }
+.kpi b { font: 700 1.35rem var(--display); font-variant-numeric: tabular-nums; }
+.kpi small { font-size: .75rem; color: var(--muted); }
+.kpi.flag { outline: 1.5px solid var(--warn); }
+.dcard { background: var(--surface); border-radius: 12px; box-shadow: var(--shadow); padding: 1.1rem 1.2rem; display: grid; gap: .9rem; }
+.dcard-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1rem; align-items: flex-start; }
+.dcard-title { font: 700 1.25rem var(--display); }
+.dcard-badges { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.status { font: 600 .78rem var(--body); padding: .3rem .7rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.prio { font: 800 .95rem var(--display); color: var(--good); }
+.metrics { display: flex; flex-wrap: wrap; gap: .9rem 1.6rem; }
+.metric { display: grid; gap: .15rem; }
+.metric small { font: 500 .68rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.badge { font: 600 .78rem var(--body); padding: .15rem .55rem; border-radius: 6px; justify-self: start; }
+.b-low { background: var(--good-soft); color: var(--good); }
+.b-mid { background: var(--mid-soft); color: var(--mid); }
+.b-high { background: var(--high-soft); color: var(--high); }
+.roi { font: 700 1rem var(--display); color: var(--good); font-variant-numeric: tabular-nums; }
+.dmeta { font-size: .8rem; color: var(--muted); }
+.minitiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.mt { border: 1px solid var(--rule); border-radius: 8px; padding: .5rem .7rem; font-size: .88rem; display: grid; }
+.mt small { font: 500 .66rem var(--mono); text-transform: uppercase; color: var(--muted); letter-spacing: .06em; }
+.mt.missing { border-color: var(--warn); box-shadow: 0 0 0 3px var(--warn-soft); color: var(--warn); font-weight: 600; }
+.incomplete { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: center; font-size: .82rem; }
+.incomplete .badge { background: var(--warn-soft); color: var(--warn); }
+.dcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 760px) { .dcards { grid-template-columns: minmax(0, 1fr); } }
+
+.access { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 640px) { .access { grid-template-columns: minmax(0, 1fr); } }
+.access > div { border: 1px solid var(--rule); border-radius: 10px; padding: 1rem 1.1rem; background: var(--surface); display: grid; gap: .5rem; align-content: start; }
+.access h4 { font-size: 1rem; }
+.access ul { margin: 0; padding-left: 1.1rem; font-size: .93rem; display: grid; gap: .3rem; }
+
+/* Version timeline */
+.versions { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; position: relative; }
+.versions li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 1rem; padding-block: .85rem; border-bottom: 1px solid var(--rule); }
+.versions .v { font: 700 1.15rem var(--display); color: var(--accent); }
+.versions b { font-weight: 600; }
+.versions p { font-size: .95rem; color: var(--muted); margin-top: .15rem; }
+
+/* Outcome */
+.outcome { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 760px) { .outcome { grid-template-columns: minmax(0, 1fr); } }
+.outcome > div { border-top: 2px solid var(--ink); padding-top: .8rem; display: grid; gap: .3rem; align-content: start; }
+.outcome b { font: 800 2rem var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.outcome span { font-size: .93rem; color: var(--muted); }
+
+.next { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1.1rem 1.25rem; display: grid; gap: .5rem; }
+.next ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .4rem; font-size: .97rem; }
+
+/* ---------- HomeFlow phone mocks ---------- */
+.phones { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+@media (max-width: 760px) { .phones { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+.phone {
+  width: 100%; max-width: 340px; background: var(--paper); border: 10px solid var(--ink); border-radius: 44px;
+  padding: 1.1rem .9rem 1.3rem; display: grid; gap: .7rem; box-shadow: var(--shadow); position: relative;
+}
+.notch { width: 92px; height: 24px; background: var(--ink); border-radius: 0 0 14px 14px; justify-self: center; margin-top: -1.1rem; }
+.ph-hello { font: 800 1.35rem var(--display); }
+.ph-card { background: var(--surface); border-radius: 16px; padding: .8rem .9rem; display: grid; gap: .35rem; box-shadow: 0 1px 2px rgba(19,26,39,.06); }
+.ph-card small { font-size: .7rem; color: var(--muted); }
+.ph-card b { font: 700 1.05rem var(--display); }
+.ph-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.tl { height: 6px; border-radius: 3px; background: var(--rule); position: relative; margin-top: .3rem; }
+.tl i { position: absolute; left: 0; top: 0; bottom: 0; width: 46%; background: var(--accent); border-radius: 3px; }
+.tl em { position: absolute; left: 46%; top: -4px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 3px solid var(--accent); transform: translateX(-50%); }
+.tl-ends { display: flex; justify-content: space-between; font-size: .66rem; color: var(--muted); font-family: var(--mono); }
+.seg { display: flex; gap: .25rem; background: var(--paper); border-radius: 8px; padding: .2rem; font-size: .68rem; }
+.seg span { flex: 1; text-align: center; padding: .2rem 0; border-radius: 6px; color: var(--muted); }
+.seg span.on { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(19,26,39,.1); }
+.flowchart svg { width: 100%; height: auto; display: block; }
+.fc-bar { fill: var(--accent); }
+.fc-bar-today { fill: var(--good); }
+.fc-grid { stroke: var(--rule); stroke-width: 1; }
+.fc-txt { fill: var(--muted); font: 500 9px var(--mono); }
+.vitals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem .8rem; font-size: .75rem; }
+.vitals div { display: grid; }
+.vitals span { color: var(--muted); font-size: .66rem; }
+.vitals b { font: 600 .9rem var(--body); font-variant-numeric: tabular-nums; }
+.ring-row { display: flex; gap: .8rem; align-items: center; }
+.ring-row svg { flex: none; }
+.ring-track { fill: none; stroke: var(--good-soft); stroke-width: 8; }
+.ring-val { fill: none; stroke: var(--good); stroke-width: 8; stroke-linecap: round; }
+
+.notif { background: var(--surface); border-radius: 18px; padding: .85rem 1rem; box-shadow: var(--shadow); display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: .75rem; max-width: 420px; }
+.notif .ic { width: 38px; height: 38px; border-radius: 9px; background: var(--accent); display: grid; place-items: center; color: var(--surface); font: 800 .95rem var(--display); }
+.notif .top { display: flex; justify-content: space-between; gap: .5rem; font-size: .72rem; color: var(--muted); }
+.notif b { font-size: .92rem; }
+.notif p { font-size: .86rem; line-height: 1.4; }
+.side-stack { display: grid; gap: 1.25rem; min-width: 0; }
+
+.mine { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 860px) { .mine { grid-template-columns: minmax(0, 1fr); } }
+.mine > div { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1.1rem; display: grid; gap: .55rem; align-content: start; }
+.mine h4 { font-size: 1.08rem; }
+.mine p { font-size: .93rem; color: var(--muted); }
+.mine .loc { font-family: var(--mono); font-size: .72rem; color: var(--accent); }
+
+.flow-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; counter-reset: s; }
+@media (max-width: 860px) { .flow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .flow-steps { grid-template-columns: minmax(0, 1fr); } }
+.flow-steps li { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: .8rem .85rem; font-size: .88rem; display: grid; gap: .25rem; align-content: start; }
+.flow-steps li::before { counter-increment: s; content: "Step " counter(s); font: 500 .68rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.flow-steps b { font-size: .95rem; }
+.flow-steps span { color: var(--muted); }
+
+/* ---------- Real screenshots ---------- */
+.lead-shot { margin-bottom: clamp(2rem, 5vw, 3rem); }
+.shot { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--rule); box-shadow: var(--shadow); background: var(--surface); }
+.shot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 700px) { .shot-grid { grid-template-columns: minmax(0, 1fr); } }
+.shot-grid figure { gap: .45rem; }
+.phone-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; width: 100%; max-width: 440px; }
+.phone-shot { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 28px; border: 6px solid var(--ink); box-shadow: var(--shadow); background: #000; }
+.phone-shots figure { gap: .45rem; }
+.real-tag { font-family: var(--mono); font-size: .72rem; letter-spacing: .05em; color: var(--good); }
+
+/* ---------- About / footer ---------- */
+.about { padding-block: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); }
+.about .grid2 p { max-width: 60ch; }
+.about h2 { font-size: var(--step-3); font-weight: 800; margin-bottom: 1rem; }
+.foot { padding-block: 2rem 3rem; color: var(--muted); font-size: var(--step--1); font-family: var(--mono); }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Selected work · 2026</p>
+    <h1>James Rhee</h1>
+    <p class="lede">I design and build software for health care: <em>intake tools, research apps, and the internal systems that decide what gets built next.</em></p>
+    <p class="hero-meta"><span>Stanford</span><span>Product · Design · Engineering</span><span>Health tech</span></p>
+  </div>
+</header>
+
+<section class="index" aria-label="Projects">
+  <div class="wrap">
+    <ol class="index-list">
+      <li>
+        <a class="index-row" href="#automation-lab">
+          <span class="index-no">01</span>
+          <span class="index-title">Automation Lab Dashboard</span>
+          <span class="index-sub">Pearl Health · Internal tool</span>
+          <span class="index-sub">Intake, ROI scoring, ranked dashboard</span>
+          <span class="arrow" aria-hidden="true">↓</span>
+        </a>
+      </li>
+      <li>
+        <a class="index-row" href="#homeflow">
+          <span class="index-no">02</span>
+          <span class="index-title">HomeFlow</span>
+          <span class="index-sub">Stanford CS 342 · Team project</span>
+          <span class="index-sub">iOS research app for BPH surgery outcomes</span>
+          <span class="arrow" aria-hidden="true">↓</span>
+        </a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= CASE 01 ================= -->
+<article class="case" id="automation-lab">
+  <div class="wrap">
+    <div class="case-head">
+      <p class="eyebrow">01 · Pearl Health · Automation Lab</p>
+      <h2>Automation Lab Dashboard</h2>
+      <p class="lede">A pipeline that turns an employee's automation idea into a scored, ranked project on one shared dashboard, with nothing to copy or paste along the way.</p>
+    </div>
+
+    <figure class="lead-shot">
+      <img class="shot" src="shots/dash-overview.jpg" width="1800" height="1250" alt="Automation Lab Dashboard overview tab: stat tiles, pipeline value by status, a weekly schedule strip, and portfolio breakdown bars.">
+      <figcaption>The Overview tab: pipeline value by stage, what's due this week, and where requests come from. Screenshots on this page are the real dashboard code, loaded with the project's non-PHI test submissions; people's names are placeholders.</figcaption>
+    </figure>
+
+    <div class="grid2">
+      <div class="body">
+
+        <section class="section">
+          <h3>The problem</h3>
+          <p>Employees with an idea for automating part of their job had to touch four places to submit it: a Claude conversation, a Google Doc, a Drive folder, and a Google Form. The ROI of each idea was written as a paragraph, so nothing could be compared or sorted. The working group that picks what to build ranked submissions by judgment alone.</p>
+          <div class="compare">
+            <div class="before">
+              <h4>Before</h4>
+              <ul>
+                <li>Four tools to submit one idea</li>
+                <li>ROI written as narrative</li>
+                <li>No shared view of every submission</li>
+                <li>Missing information found late, if at all</li>
+              </ul>
+            </div>
+            <div class="after">
+              <h4>After</h4>
+              <ul>
+                <li>One guided conversation, then a 30-second confirmation</li>
+                <li>Structured ROI, risk and priority for every submission</li>
+                <li>One dashboard, sorted and filtered live</li>
+                <li>Gaps that block ranking flagged on arrival</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h3>How it works</h3>
+          <figure>
+            <div class="scroll">
+              <div class="diagram">
+                <svg viewBox="0 0 980 300" role="img" aria-labelledby="pipeTitle">
+                  <title id="pipeTitle">Pipeline: intake conversation to Drive folder to Apps Script polling to Google Sheet to dashboard, with a reconciliation path to Needs Review.</title>
+                  <defs>
+                    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow"/></marker>
+                    <marker id="ahw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrow-warn"/></marker>
+                  </defs>
+
+                  <!-- main row -->
+                  <rect x="10" y="40" width="160" height="96" rx="10" class="d-box"/>
+                  <text x="24" y="66" class="d-label">SUBMITTER</text>
+                  <text x="24" y="88" class="d-title">Intake conversation</text>
+                  <text x="24" y="106" class="d-sub">Claude asks the questions,</text>
+                  <text x="24" y="121" class="d-sub">estimates what they can't know</text>
+
+                  <rect x="210" y="40" width="160" height="96" rx="10" class="d-box"/>
+                  <text x="224" y="66" class="d-label">GOOGLE DRIVE</text>
+                  <text x="224" y="88" class="d-title">Intake folder</text>
+                  <text x="224" y="106" class="d-sub">One Doc per idea, with a</text>
+                  <text x="224" y="121" class="d-sub">JSON data block at the end</text>
+
+                  <rect x="410" y="40" width="160" height="96" rx="10" class="d-box"/>
+                  <text x="424" y="66" class="d-label">APPS SCRIPT</text>
+                  <text x="424" y="88" class="d-title">Ingestion</text>
+                  <text x="424" y="106" class="d-sub">Polls every 5 min, parses,</text>
+                  <text x="424" y="121" class="d-sub">tracks processed file IDs</text>
+
+                  <rect x="610" y="40" width="160" height="96" rx="10" class="d-box"/>
+                  <text x="624" y="66" class="d-label">GOOGLE SHEET</text>
+                  <text x="624" y="88" class="d-title">Source of truth</text>
+                  <text x="624" y="106" class="d-sub">ROI outputs are live</text>
+                  <text x="624" y="121" class="d-sub">formulas, never static</text>
+
+                  <rect x="810" y="40" width="160" height="96" rx="10" class="d-box-strong"/>
+                  <text x="824" y="66" class="d-label">WEB APP</text>
+                  <text x="824" y="88" class="d-title">Dashboard</text>
+                  <text x="824" y="106" class="d-sub">Ranked, filterable,</text>
+                  <text x="824" y="121" class="d-sub">role-based views</text>
+
+                  <path d="M170 88 H206" class="d-line" marker-end="url(#ah)"/>
+                  <path d="M370 88 H406" class="d-line" marker-end="url(#ah)"/>
+                  <path d="M570 88 H606" class="d-line" marker-end="url(#ah)"/>
+                  <path d="M770 88 H806" class="d-line" marker-end="url(#ah)"/>
+                  <text x="176" y="30" class="d-label">creates file</text>
+                  <text x="378" y="30" class="d-label">polled</text>
+                  <text x="572" y="30" class="d-label">writes row</text>
+                  <text x="776" y="30" class="d-label">reads</text>
+
+                  <!-- edits back -->
+                  <path d="M850 136 V160 H690 V140" class="d-line" marker-end="url(#ah)"/>
+                  <text x="700" y="176" class="d-label">Lab edits status, owner, estimates</text>
+
+                  <!-- reconciliation row -->
+                  <rect x="10" y="210" width="160" height="76" rx="10" class="d-box-warn"/>
+                  <text x="24" y="236" class="d-label">SUBMITTER</text>
+                  <text x="24" y="258" class="d-title">Confirmation form</text>
+                  <text x="24" y="275" class="d-sub">Title + name, pre-filled</text>
+
+                  <rect x="410" y="210" width="160" height="76" rx="10" class="d-box-warn"/>
+                  <text x="424" y="236" class="d-label">APPS SCRIPT</text>
+                  <text x="424" y="258" class="d-title">Reconciliation</text>
+                  <text x="424" y="275" class="d-sub">Is the file really there?</text>
+
+                  <path d="M90 136 V206" class="d-line-dash" marker-end="url(#ahw)"/>
+                  <path d="M170 248 H406" class="d-line-dash" marker-end="url(#ahw)"/>
+                  <path d="M570 248 H890 V140" class="d-line-dash" marker-end="url(#ahw)"/>
+                  <text x="600" y="240" class="d-label">no match → "Needs Review" on the dashboard</text>
+                </svg>
+              </div>
+            </div>
+            <figcaption>The whole system runs inside Google Workspace and the company's existing Claude workspace. Nothing new to host, no API keys, no new vendor handling health data.</figcaption>
+          </figure>
+          <ol class="flow-steps">
+            <li><b>Talk it through</b><span>A Claude project interviews the submitter and fills in the intake form.</span></li>
+            <li><b>Auto-submit</b><span>Claude saves one Doc to the intake folder through the approved Drive connector.</span></li>
+            <li><b>Ingest</b><span>A timed Apps Script job finds new files and parses the data block.</span></li>
+            <li><b>Score</b><span>The Sheet computes ROI, risk and priority with live formulas.</span></li>
+            <li><b>Rank</b><span>The dashboard shows every idea, ranked, with gaps flagged.</span></li>
+          </ol>
+        </section>
+
+        <section class="section">
+          <h3>Making ideas comparable</h3>
+          <p>The core design problem was turning a conversation into numbers people would trust. Every dollar figure comes from the submitter's own answers: volume, minutes per task, people involved, rework rate. A salary band converts to an hourly rate with fixed arithmetic, so two ideas from different teams are priced the same way.</p>
+          <div class="score-grid">
+            <div class="score">
+              <p class="eyebrow">Annual value</p>
+              <h4>ROI</h4>
+              <div class="formula">cost today − cost after
++ new revenue (if any)</div>
+              <p>Cost after automation counts the exceptions people still review, plus upkeep. Payback months sits beside it, so a cheap fast win and a slow expensive one with the same ROI look different.</p>
+            </div>
+            <div class="score">
+              <p class="eyebrow">0 – 13 points</p>
+              <h4>Risk</h4>
+              <div class="formula">data sensitivity + key-person
++ criticality + human review
++ systems touched + failure</div>
+              <p>Additive and separate from the money. PHI scores highest on sensitivity; a compliance failure scores highest on consequence.</p>
+            </div>
+            <div class="score">
+              <p class="eyebrow">Default sort</p>
+              <h4>Priority</h4>
+              <div class="weights" aria-label="Priority score weights">
+                <div class="wbar" role="img" aria-label="Business impact 30%, ROI 25%, urgency 15%, perception 15%, technical lift 15%">
+                  <span class="w2" style="width:30%">30</span>
+                  <span class="w1" style="width:25%">25</span>
+                  <span class="w3" style="width:15%">15</span>
+                  <span class="w4" style="width:15%">15</span>
+                  <span class="w5" style="width:15%">15</span>
+                </div>
+                <div class="wkey">
+                  <span><i class="w2"></i>Business impact</span>
+                  <span><i class="w1"></i>ROI</span>
+                  <span><i class="w3"></i>Urgency</span>
+                  <span><i class="w4"></i>Perception</span>
+                  <span><i class="w5"></i>Technical lift</span>
+                </div>
+              </div>
+              <p>Impact weighs most. Work that grows the business's margin outranks work that only saves staff hours.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h3>Key decisions</h3>
+          <ol class="decisions">
+            <li>
+              <h4>Let Claude estimate what the submitter can't know</h4>
+              <div class="why">
+                <p><span class="k">Problem</span>Build hours, upkeep hours and post-launch reviewers are unknowable to a submitter. Leaving them blank meant no ranking until a kickoff meeting.</p>
+                <p><span class="k">Decision</span>Claude estimates the four fields at intake, each tagged as a preliminary estimate with a one-sentence basis. The Lab corrects them in the Sheet later, and the ranking updates immediately.</p>
+              </div>
+            </li>
+            <li>
+              <h4>Live formulas instead of stored numbers</h4>
+              <div class="why">
+                <p><span class="k">Problem</span>Inputs change after kickoff. Stored results would go stale silently.</p>
+                <p><span class="k">Decision</span>Ingestion writes every ROI output as a formula that points at the row's own inputs, and later updates touch only the inputs. One correction recalculates everything downstream.</p>
+              </div>
+            </li>
+            <li>
+              <h4>Flag only the gaps that block a ranking</h4>
+              <div class="why">
+                <p><span class="k">Problem</span>Almost every submission is missing something. Flagging all of it would bury the gaps that matter.</p>
+                <p><span class="k">Decision</span>Two lists: every missing input, and the narrow subset that stops the ROI or a filter from being computed. Only the second marks a card "Incomplete", and those cards show "—" for priority instead of looking low priority.</p>
+              </div>
+            </li>
+            <li>
+              <h4>A cross-check for submissions that fail silently</h4>
+              <div class="why">
+                <p><span class="k">Problem</span>A chat assistant can't be forced to call its file-creation tool every time. A dropped submission would simply never appear.</p>
+                <p><span class="k">Decision</span>A tiny pre-filled confirmation form, sent by the submitter. If no matching file exists in the intake folder, the idea lands in a Needs Review queue on the dashboard.</p>
+              </div>
+            </li>
+            <li>
+              <h4>The server enforces access, not the UI</h4>
+              <div class="why">
+                <p><span class="k">Problem</span>Viewers and Lab members share one page. Hidden buttons alone would let a viewer call edit functions from the browser console.</p>
+                <p><span class="k">Decision</span>Every write re-checks the caller's role on the server. Lab-only fields such as comments and estimate reasoning are deleted from a viewer's data before it is sent.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="section">
+          <h3>Removing the last manual step</h3>
+          <p>Version 5 still asked the submitter to copy Claude's output into a form. I compared six ways to remove that step. The constraint that ruled most of them out was health data: submissions can contain PHI, so anything that moved content to a new vendor or outside existing agreements was off the table.</p>
+          <div class="scroll">
+            <table class="tbl">
+              <thead><tr><th>Option</th><th>Outcome</th><th>Why</th></tr></thead>
+              <tbody>
+                <tr><td>Custom MCP connector</td><td><span class="pill pill-no">Rejected</span></td><td>Cleanest technically, but needed org-owner approval that wasn't available.</td></tr>
+                <tr><td>Third-party Sheets connector</td><td><span class="pill pill-no">Rejected</span></td><td>Sends submission content through a vendor outside the trust boundary.</td></tr>
+                <tr><td>Direct model API from Apps Script</td><td><span class="pill pill-no">Deferred</span></td><td>Instant submission, but compliance coverage for a separate API key was unconfirmed.</td></tr>
+                <tr><td>Model via the existing cloud provider</td><td><span class="pill pill-no">Deferred</span></td><td>Stays inside current agreements once coverage is confirmed. Kept as a future path.</td></tr>
+                <tr><td>Workflow-tool relay (n8n)</td><td><span class="pill pill-no">Rejected</span></td><td>Would work, but adds a separate platform with its own login and deploys.</td></tr>
+                <tr class="chosen"><td>Approved Drive connector + polling</td><td><span class="pill pill-yes">Chosen</span></td><td>Uses tools already approved for the team. A 5-minute poll beat push notifications, which would have needed a webhook and a daily renewal job.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section">
+          <h3>The dashboard</h3>
+          <p>The working group opens one page to see every idea. Cards lead with the numbers people scan for (priority, urgency, risk, status, ROI), and the details sit one click away. Lab members edit status, owner and due dates in place; filters show live counts; a calendar tab supports drag to reschedule.</p>
+          <figure>
+            <img class="shot" src="shots/dash-submissions.jpg" width="1800" height="1250" alt="Submissions tab: a faceted filter sidebar with live counts beside ranked project cards showing urgency, risk, ROI, priority, owner and next due date.">
+            <figcaption>The Submissions tab. Filters show live counts, and each card leads with urgency, risk, ROI and priority. A missing due date turns amber with "Add a date".</figcaption>
+          </figure>
+          <div class="shot-grid">
+            <figure>
+              <img class="shot" src="shots/dash-modal.jpg" width="1800" height="1250" alt="Project detail view with scope, team, dependencies and financials including cost savings, total annual value and payback.">
+              <figcaption>Project detail: scope, dependencies, and the financials the Lab uses to judge it.</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" src="shots/dash-calendar.jpg" width="1800" height="1250" alt="Calendar tab showing projects on their next due dates, with an overdue item highlighted and an unscheduled project in a side panel.">
+              <figcaption>Calendar: drag a project to reschedule it. Unscheduled work waits in the side panel.</figcaption>
+            </figure>
+          </div>
+          
+          <div class="access">
+            <div>
+              <h4>Automation Lab view</h4>
+              <ul>
+                <li>Edit status, owner, due date and estimates in place</li>
+                <li>ROI, payback and how each is calculated</li>
+                <li>Comments with mentions, meeting-note uploads</li>
+                <li>Drag projects between days on the calendar</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Everyone else</h4>
+              <ul>
+                <li>Search, filter and sort every submission</li>
+                <li>Priority, risk, urgency and status</li>
+                <li>Total pipeline value by status, not per-project ROI</li>
+                <li>Read-only, signed in with a company account</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h3>Iteration</h3>
+          <p>I shipped the intake and scoring in versions and kept a written record of each decision and what it replaced, so the team could see why the system works the way it does.</p>
+          <ol class="versions">
+            <li><span class="v">v2</span><div><b>Structured intake</b><p>A guided Claude conversation produces a consistent intake form.</p></div></li>
+            <li><span class="v">v3</span><div><b>Real taxonomies</b><p>Department, bottleneck type, data source, systems touched and more, so ideas can be filtered.</p></div></li>
+            <li><span class="v">v4</span><div><b>Simpler ROI</b><p>A six-pillar framework became two formulas plus payback. I dropped a "likelihood factor" because it was the easiest number to guess.</p></div></li>
+            <li><span class="v">v5</span><div><b>Roles and ownership</b><p>Separate views for the Lab and for everyone else, plus owners and dependencies.</p></div></li>
+            <li><span class="v">v6</span><div><b>Zero-paste submission</b><p>Claude submits directly. A confirmation form catches anything that fails to arrive.</p></div></li>
+            <li><span class="v">v7</span><div><b>Priority score</b><p>A weighted ranking on top of ROI, so impact and urgency count as well as dollars.</p></div></li>
+          </ol>
+        </section>
+
+        <section class="section">
+          <h3>Outcome</h3>
+          <div class="outcome">
+            <div><b>4 → 1</b><span>Tools a submitter touches, down to one conversation plus a pre-filled confirmation.</span></div>
+            <div><b>Live</b><span>Deployed as a Google Workspace web app and tested end to end.</span></div>
+            <div><b>Every idea</b><span>Scored on the same ROI, risk and priority model, with blocking gaps flagged on arrival.</span></div>
+          </div>
+          <div class="next">
+            <p class="eyebrow">What I'd do next</p>
+            <ul>
+              <li>Remove ROI inputs from the viewer's data on the server, not just hide them in the UI. This is a known follow-up.</li>
+              <li>Move submission to a model hosted inside the existing cloud agreement, once coverage is confirmed, so submissions arrive instantly instead of within five minutes.</li>
+            </ul>
+          </div>
+        </section>
+
+      </div>
+
+      <aside>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Product owner and builder. I wrote the PRD and designed the ROI model, the intake, the ingestion and the dashboard.</dd></div>
+          <div><dt>Where</dt><dd>Pearl Health, Automation Lab</dd></div>
+          <div><dt>When</dt><dd>2026</dd></div>
+          <div><dt>Users</dt><dd>Employees submitting ideas, the working group ranking them, and the Lab building them</dd></div>
+          <div><dt>Built with</dt><dd class="tags"><span class="tag">Claude projects</span><span class="tag">Google Drive</span><span class="tag">Apps Script</span><span class="tag">Google Sheets</span><span class="tag">HTML/CSS/JS</span></dd></div>
+          <div><dt>Status</dt><dd>Live</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</article>
+
+<!-- ================= CASE 02 ================= -->
+<article class="case" id="homeflow">
+  <div class="wrap">
+    <div class="case-head">
+      <p class="eyebrow">02 · Stanford CS 342 · Building for Digital Health</p>
+      <h2>HomeFlow</h2>
+      <p class="lede">An iOS research app that measures how patients with an enlarged prostate actually do at home, before and after surgery, by collecting urinary flow, activity and sleep passively.</p>
+    </div>
+
+    <div class="lead-shot">
+      <div class="phone-shots">
+        <figure>
+          <img class="phone-shot" src="shots/homeflow-home.jpg" width="598" height="1300" alt="HomeFlow home screen in dark mode: surgery date, study timeline, Throne uroflow module with metric toggles, and an Apple Health summary.">
+          <figcaption>Home screen I redesigned</figcaption>
+        </figure>
+        <figure>
+          <img class="phone-shot" src="shots/homeflow-signin.jpg" width="598" height="1300" alt="HomeFlow sign-in screen with email and password, Sign in with Apple, and Sign in with Google.">
+          <figcaption>Sign-in I built</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="body">
+
+        <section class="section">
+          <h3>The problem</h3>
+          <p>Patients with benign prostatic hyperplasia (BPH) who have bladder outlet surgery are judged by clinic tests and a symptom questionnaire, the International Prostate Symptom Score (IPSS). Neither shows how someone voids, moves and sleeps day to day. Researchers can't say with objective data whether surgery improved daily life, or for whom.</p>
+          <p>HomeFlow enrolls patients from their phone and collects that data at home over the weeks around surgery. A smart uroflow device records each void, the Apple Watch records activity and sleep, and the app collects the IPSS over time.</p>
+        </section>
+
+        <section class="section">
+          <h3>What the team built</h3>
+          <div class="prose">
+            <ul>
+              <li><b>Enrollment:</b> eligibility screening, informed consent, and HealthKit and device permissions in the app.</li>
+              <li><b>Guided intake:</b> a chat assistant fills gaps in medical history and walks patients through the baseline IPSS.</li>
+              <li><b>Passive collection:</b> flow rate, voided volume and nocturia from the uroflow device; steps, sleep and heart rate from HealthKit.</li>
+              <li><b>Research backend:</b> a daily sync of de-identified data to a backend managed by the study's principal investigator.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section">
+          <h3>What I built</h3>
+          <div class="mine">
+            <div>
+              <span class="loc">Accounts</span>
+              <h4>Sign-in and sign-up</h4>
+              <p>Email and Google sign-in on Firebase, with login and signup screens, an auth context, and unit tests for the account service.</p>
+            </div>
+            <div>
+              <span class="loc">Adherence</span>
+              <h4>48-hour sync reminders</h4>
+              <p>If no new watch or uroflow data has arrived in 48 hours, the patient gets a plain-language nudge for that device.</p>
+            </div>
+            <div>
+              <span class="loc">Home screen</span>
+              <h4>Wellness dashboard</h4>
+              <p>A redesign around where the patient is in the study: surgery date, study timeline, a 7-day flow chart and Apple Health summaries.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <figure>
+            <div class="phones" style="grid-template-columns: minmax(0, 1fr); justify-items: start;">
+              
+
+              <div class="side-stack">
+                <p class="mock-label">REMINDER NOTIFICATIONS</p>
+                <div class="notif" aria-label="Sample reminder notification">
+                  <span class="ic" aria-hidden="true">H</span>
+                  <div>
+                    <div class="top"><b>Apple Watch not syncing</b><span>now</span></div>
+                    <p>It looks like you haven't worn your Apple Watch in the last 48 hours. Please put it on to continue tracking your health!</p>
+                  </div>
+                </div>
+                <div class="notif" aria-label="Sample reminder notification">
+                  <span class="ic" aria-hidden="true">H</span>
+                  <div>
+                    <div class="top"><b>Throne device reminder</b><span>now</span></div>
+                    <p>We haven't recorded a urinary flow reading in the past 48 hours. Use your Throne device to continue tracking your progress!</p>
+                  </div>
+                </div>
+                <p style="color:var(--muted);font-size:.95rem;max-width:44ch">The notification copy is from the shipped app. Each device gets its own reminder, so the patient knows exactly which one to fix.</p>
+              </div>
+            </div>
+            <figcaption>The home screen (shown above, running in the iOS simulator) opens on where the patient is in the study, surgery date and timeline, before the data, because orientation is what a patient checks first. No study data is loaded in the simulator, so the uroflow and activity modules show their empty states.</figcaption>
+          </figure>
+        </section>
+
+        <section class="section">
+          <h3>Key decisions</h3>
+          <ol class="decisions">
+            <li>
+              <h4>Keep Firebase behind the app's account interface</h4>
+              <div class="why">
+                <p><span class="k">Problem</span>The study's backend was still being decided, and the codebase rule is that screens never import a backend directly.</p>
+                <p><span class="k">Decision</span>I added Firebase as one implementation of the existing account service, selected through the backend factory. Screens keep calling the same interface, so swapping the backend later doesn't touch the UI.</p>
+              </div>
+            </li>
+            <li>
+              <h4>Missing data is the study's biggest risk</h4>
+              <div class="why">
+                <p><span class="k">Problem</span>Passive collection only works if patients wear the watch and use the device. A gap of a few days weakens the before-and-after comparison.</p>
+                <p><span class="k">Decision</span>Check both sources whenever the app opens and schedule a reminder per source at the 48-hour mark. Daily data completeness is one of the study's success metrics, so this protects it directly.</p>
+              </div>
+            </li>
+            <li>
+              <h4>Don't nag</h4>
+              <div class="why">
+                <p><span class="k">Problem</span>Patients recovering from surgery will turn off an app that over-notifies.</p>
+                <p><span class="k">Decision</span>At most one immediate reminder per device per day. If the data check itself fails, the app assumes data exists and stays quiet rather than sending a false alarm.</p>
+              </div>
+            </li>
+            <li>
+              <h4>Make 48 hours testable in seconds</h4>
+              <div class="why">
+                <p><span class="k">Problem</span>Waiting two days to see a reminder makes the feature impossible to demo or debug.</p>
+                <p><span class="k">Decision</span>I added developer tools in the profile screen that trigger the check and fire each reminder on demand.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="section">
+          <h3>Outcome</h3>
+          <div class="outcome">
+            <div><b>3</b><span>Features I shipped to the main app: accounts, sync reminders and the home screen.</span></div>
+            <div><b>2</b><span>Data sources monitored for gaps: Apple Watch and the uroflow device.</span></div>
+            <div><b>iOS</b><span>Native build with HealthKit, Firebase and local notifications, from an Expo codebase.</span></div>
+          </div>
+          <div class="next">
+            <p class="eyebrow">What I'd do next</p>
+            <ul>
+              <li>Measure whether reminders improve daily data completeness, by comparing gaps before and after a reminder.</li>
+              <li>Let the research team tune the reminder window per study instead of fixing it at 48 hours.</li>
+            </ul>
+          </div>
+        </section>
+
+      </div>
+
+      <aside>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Engineer and designer on a team. I owned accounts, data-sync reminders and the home screen redesign.</dd></div>
+          <div><dt>Team</dt><dd>Stream Team, Stanford CS 342</dd></div>
+          <div><dt>When</dt><dd>Jan – Mar 2026</dd></div>
+          <div><dt>Users</dt><dd>BPH patients before and after surgery; clinical researchers</dd></div>
+          <div><dt>Built with</dt><dd class="tags"><span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">TypeScript</span><span class="tag">Firebase</span><span class="tag">HealthKit</span><span class="tag">Throne API</span></dd></div>
+          <div><dt>Status</dt><dd>Course project</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</article>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <h2>About</h2>
+        <div class="prose">
+          <p>I work where health care's paperwork meets software. My projects start with a process people do by hand and end with a system that's structured, measurable and safe for health data.</p>
+          <p>I like owning the whole arc: the requirements doc, the scoring model, the interface, and the code that runs it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap"><span>James Rhee</span><span>Screenshots use test data with placeholder names. No patient or real company data appears on this page.</span></div>
+</footer>
+</body>
+</html>
