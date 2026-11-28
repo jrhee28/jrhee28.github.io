@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Product and engineering case studies by James Kiseung Rhee: the Automation Lab Platform at Pearl Health and HomeFlow, a remote patient monitoring app with Stanford Urology.">
 <title>James Kiseung Rhee — Selected Work</title>
+<meta name="theme-color" content="#F3F5F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E121A" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jrhee28.github.io/">
+<meta property="og:title" content="James Kiseung Rhee: Selected Work">
+<meta property="og:description" content="Case studies: the Automation Lab Platform at Pearl Health, and HomeFlow, a remote patient monitoring app for Stanford Urology.">
+<meta property="og:image" content="https://jrhee28.github.io/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Automation Lab dashboard overview: submission counts and pipeline value by status.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232D4BD8'/%3E%3Ctext x='32' y='44' font-family='Helvetica,Arial,sans-serif' font-size='34' font-weight='700' fill='%23fff' text-anchor='middle'%3EJR%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -81,6 +93,9 @@ body {
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 a { color: var(--accent); text-underline-offset: 3px; }
+.skip { position: fixed; top: 8px; left: 8px; z-index: 100; padding: .6rem .9rem; border-radius: 8px; background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: var(--shadow); transform: translateY(-160%); }
+.skip:focus-visible { transform: none; }
+a, button { touch-action: manipulation; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 h1, h2, h3, h4 { font-family: var(--display); font-optical-sizing: auto; text-wrap: balance; margin: 0; line-height: 1.1; letter-spacing: -.01em; }
 p { margin: 0; text-wrap: pretty; }
@@ -160,7 +175,7 @@ p { margin: 0; text-wrap: pretty; }
 .compare ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; font-size: .97rem; }
 
 /* Figures */
-figure { margin: 0; display: grid; gap: .6rem; min-width: 0; }
+figure { margin: 0; display: grid; gap: .6rem; min-width: 0; align-content: start; }
 figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; }
 .diagram { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1rem; }
@@ -371,10 +386,6 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 .index-list li:nth-child(1) { animation-delay: 210ms; }
 .index-list li:nth-child(2) { animation-delay: 250ms; }
 
-/* Figures settle in once as they scroll into view. Only hidden when JS is running, so nothing is lost without it. */
-.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: var(--d, 0ms); }
-.js .reveal.in { opacity: 1; transform: none; }
-
 /* Screenshots enlarge in place. Feedback lands on press, not release. */
 .zoom {
   display: block; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit;
@@ -471,17 +482,17 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
   /* Gentler, not zero: keep fades that aid comprehension, drop movement. */
   html { scroll-behavior: auto; }
   .hero .eyebrow, .hero h1, .hero .lede, .hero-meta, .index-list li { animation-name: fade; animation-duration: 300ms; }
-  .js .reveal { transform: none; transition: opacity 300ms ease; }
   .index-row, .index-row:active, .zoom, .zoom:active, .index-row:hover .arrow, .tb-links a:active, .tb-name:active, .lb-close:active { transform: none; }
   .topbar { transform: none; opacity: 0; transition: opacity 200ms ease, visibility 0s linear 200ms; }
   .topbar.is-shown { opacity: 1; transition: opacity 200ms ease, visibility 0s; }
 }
-@media print { .topbar { display: none; } .js .reveal { opacity: 1; transform: none; } .hero * , .index-list li { animation: none; } }
+@media print { .topbar { display: none; } .hero * , .index-list li { animation: none; } }
 .facts dd .role-title { display: block; font-weight: 600; margin-bottom: .3rem; }
 </style>
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
 <nav class="topbar" aria-label="Sections">
   <div class="wrap topbar-in">
     <a class="tb-name" href="#top">James Kiseung Rhee</a>
@@ -502,6 +513,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
   </div>
 </header>
 
+<main id="main">
 <section class="index" aria-label="Projects">
   <div class="wrap">
     <ol class="index-list">
@@ -721,13 +733,13 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
               <h4>Intelligent Data Validation</h4>
               <div class="why">
                 <p><span class="k">Problem</span>Almost every submission is missing something. Flagging all of it would bury the gaps that matter.</p>
-                <p><span class="k">Decision</span>Two lists: every missing input, and the narrow subset that stops the ROI or a filter from being computed. Only the second marks a card "Incomplete", and those cards show "—" for priority instead of looking low priority.</p>
+                <p><span class="k">Decision</span>Two lists: every missing input, and the narrow subset that stops the ROI or a filter from being computed. Only the second marks a card "Incomplete", and those cards show "—" for priority, so a gap never passes for a low score.</p>
               </div>
             </li>
             <li>
               <h4>Submission Reliability &amp; Error Handling</h4>
               <div class="why">
-                <p><span class="k">Problem</span>A chat assistant can't be forced to call its file-creation tool every time. A dropped submission would simply never appear.</p>
+                <p><span class="k">Problem</span>A chat assistant can't be forced to call its file-creation tool every time. A dropped submission would never appear.</p>
                 <p><span class="k">Decision</span>A tiny pre-filled confirmation form, sent by the submitter. If no matching file exists in the intake folder, the idea lands in a Needs Review queue on the dashboard.</p>
               </div>
             </li>
@@ -823,7 +835,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
             <p class="eyebrow">Future Development</p>
             <ul>
               <li>Remove ROI inputs from the viewer's data on the server, not just hide them in the UI. This is a known follow-up.</li>
-              <li>Move submission to a model hosted inside the existing cloud agreement, once coverage is confirmed, so submissions arrive instantly instead of within five minutes.</li>
+              <li>Move submission to a model hosted inside the existing cloud agreement, once coverage is confirmed, so submissions arrive in seconds. Today they can take up to five minutes.</li>
             </ul>
           </div>
         </section>
@@ -886,7 +898,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
             </figure>
             <figure>
               <button class="zoom" type="button" aria-haspopup="dialog"><img class="shot" src="shots/device-throne.jpg" width="900" height="675" loading="lazy" alt="The Throne sensor, a small white pill-shaped device clipped to the rim of a toilet bowl."></button>
-              <figcaption><b>Throne</b> A small sensor that clips to the toilet rim. It records each void at home, giving flow rate, voided volume and nighttime voids without a clinic visit. <span class="credit">Photo: Throne Science</span></figcaption>
+              <figcaption><b>Throne</b> A small sensor that clips to the toilet rim. It records each void at home: flow rate, voided volume and nighttime voids, with no clinic visit. <span class="credit">Photo: Throne Science</span></figcaption>
             </figure>
           </div>
           <div class="prose">
@@ -931,7 +943,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
               <figcaption><b>Recovery plan</b>Post-surgery guidance from discharge instructions.</figcaption>
             </figure>
           </div>
-          <p class="gallery-note" style="font-size:var(--step--1);color:var(--muted)">The patient's path through the team's app, captured in the iOS simulator. The medical-history screen is pre-filled from the app's mock Apple Health record, not a real patient.</p>
+          <p class="gallery-note" style="font-size:var(--step--1);color:var(--muted)">The patient's path through the team's app, captured in the iOS simulator. The medical-history screen is pre-filled from the app's mock Apple Health record (test data).</p>
         </section>
 
         <section class="section">
@@ -1004,7 +1016,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
               <h4>Patient-Centered Notification Design</h4>
               <div class="why">
                 <p><span class="k">Problem</span>Patients recovering from surgery will turn off an app that over-notifies.</p>
-                <p><span class="k">Decision</span>At most one immediate reminder per device per day. If the data check itself fails, the app assumes data exists and stays quiet rather than sending a false alarm.</p>
+                <p><span class="k">Decision</span>At most one immediate reminder per device per day. If the data check itself fails, the app assumes data exists and sends nothing, so a failed check never turns into a false alarm.</p>
               </div>
             </li>
             <li>
@@ -1028,7 +1040,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
             <p class="eyebrow">Future Development</p>
             <ul>
               <li>Measure whether reminders improve daily data completeness, by comparing gaps before and after a reminder.</li>
-              <li>Let the research team tune the reminder window per study instead of fixing it at 48 hours.</li>
+              <li>Let the research team set the reminder window per study. Today it is fixed at 48 hours.</li>
             </ul>
           </div>
         </section>
@@ -1065,6 +1077,8 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
   </div>
 </section>
 
+</main>
+
 <footer class="foot">
   <div class="wrap"><span>James Kiseung Rhee</span><span>Screenshots use test data with placeholder names. No patient or real company data appears on this page.</span></div>
 </footer>
@@ -1076,20 +1090,6 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-
-  /* Reveal figures once, staggering siblings in a row. */
-  const targets = document.querySelectorAll('.case-head, .case figure');
-  targets.forEach(el => {
-    el.classList.add('reveal');
-    const row = el.parentElement.closest('.shot-grid, .phone-shots, .phone-gallery');
-    if (row) el.style.setProperty('--d', [...row.children].indexOf(el) * 70 + 'ms');
-  });
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    }), { rootMargin: '0px 0px -8% 0px' });
-    targets.forEach(el => io.observe(el));
-  } else targets.forEach(el => el.classList.add('in'));
 
   /* Top bar: appears once the hero is gone; tracks the section you're reading. */
   const bar = document.querySelector('.topbar');
