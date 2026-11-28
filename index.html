@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Product design and engineering case studies by James Rhee: Automation Lab Dashboard (Pearl Health) and HomeFlow (Stanford CS 342).">
+<meta name="description" content="Product and engineering case studies by James Rhee: the Automation Lab Platform at Pearl Health and HomeFlow, a remote patient monitoring app with Stanford Urology.">
 <title>James Rhee — Selected Work</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,8 +82,8 @@ body {
 }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-h1, h2, h3, h4 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.1; letter-spacing: -.015em; }
-p { margin: 0; }
+h1, h2, h3, h4 { font-family: var(--display); font-optical-sizing: auto; text-wrap: balance; margin: 0; line-height: 1.1; letter-spacing: -.01em; }
+p { margin: 0; text-wrap: pretty; }
 .mono { font-family: var(--mono); font-size: .86em; }
 .eyebrow {
   font-family: var(--mono); font-size: var(--step--1); letter-spacing: .08em;
@@ -95,9 +95,9 @@ p { margin: 0; }
 .hero { padding-block: clamp(3rem, 9vw, 6.5rem) clamp(2rem, 5vw, 3.5rem); }
 .hero .wrap { display: grid; gap: 1.5rem; }
 .hero h1 { font-size: var(--step-4); font-weight: 800; letter-spacing: -.035em; line-height: .95; }
-.hero .lede { font-size: clamp(1.2rem, 2.4vw, 1.55rem); line-height: 1.45; max-width: 34ch; color: var(--ink); }
+.hero .lede { font-size: clamp(1.15rem, 2.2vw, 1.45rem); line-height: 1.5; max-width: 44ch; color: var(--ink); }
 .hero .lede em { font-style: normal; color: var(--accent); }
-.hero-meta { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; color: var(--muted); font-size: var(--step--1); font-family: var(--mono); }
+.hero-meta { display: flex; flex-wrap: wrap; gap: .5rem .6rem; color: var(--muted); font-size: var(--step--1); font-family: var(--mono); }
 
 /* ---------- Work index ---------- */
 .index { padding-block: 0 clamp(3rem, 7vw, 5rem); }
@@ -118,7 +118,7 @@ p { margin: 0; }
   .index-row:hover .arrow { transform: translateY(3px); }
 }
 .index-no { font-family: var(--mono); font-size: var(--step--1); color: var(--muted); }
-.index-title { font-family: var(--display); font-weight: 700; font-size: var(--step-2); line-height: 1.15; transition: color 150ms ease; }
+.index-title { font-family: var(--display); font-weight: 700; font-size: var(--step-2); line-height: 1.15; letter-spacing: -.02em; transition: color 150ms ease; }
 .index-sub { color: var(--muted); font-size: .95rem; }
 .arrow { font-family: var(--mono); color: var(--accent); transition: transform 200ms var(--ease-out); justify-self: end; }
 @media (max-width: 760px) {
@@ -130,7 +130,7 @@ p { margin: 0; }
 /* ---------- Case study ---------- */
 .case { padding-block: clamp(3rem, 7vw, 5.5rem); border-top: 1px solid var(--rule); }
 .case-head { display: grid; gap: 1rem; margin-bottom: clamp(2rem, 5vw, 3rem); }
-.case-head h2 { font-size: var(--step-3); font-weight: 800; font-size: clamp(2.25rem, 5vw, 3.5rem); }
+.case-head h2 { font-weight: 800; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.02; letter-spacing: -.03em; }
 .case-head .lede { font-size: var(--step-1); line-height: 1.5; max-width: 40ch; color: var(--muted); }
 
 .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
@@ -145,7 +145,7 @@ p { margin: 0; }
 
 .body { display: grid; gap: clamp(2.5rem, 5vw, 3.5rem); min-width: 0; }
 .section { display: grid; gap: 1rem; min-width: 0; }
-.section h3 { font-size: var(--step-2); font-weight: 700; }
+.section h3 { font-size: var(--step-2); font-weight: 700; letter-spacing: -.02em; }
 .section > p, .section .prose { max-width: 65ch; }
 .prose { display: grid; gap: .9rem; }
 .prose ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .45rem; }
@@ -163,7 +163,8 @@ p { margin: 0; }
 figure { margin: 0; display: grid; gap: .6rem; min-width: 0; }
 figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; }
-.diagram { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1rem; min-width: 760px; }
+.diagram { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1rem; }
+@media (max-width: 700px) { .pipeline .scroll { display: none; } }
 .diagram svg { display: block; width: 100%; height: auto; }
 .d-box { fill: var(--paper); stroke: var(--rule); stroke-width: 1.2; }
 .d-box-strong { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2; }
@@ -182,7 +183,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 .score { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1.1rem; display: grid; gap: .55rem; align-content: start; }
 .score h4 { font-size: 1.05rem; }
 .score p { font-size: .93rem; color: var(--muted); }
-.formula { font-family: var(--mono); font-size: .78rem; line-height: 1.55; background: var(--paper); border-radius: 6px; padding: .6rem .7rem; color: var(--ink); overflow-x: auto; white-space: pre; }
+.formula { font-family: var(--mono); font-size: .78rem; line-height: 1.55; background: var(--paper); border-radius: 6px; padding: .6rem .7rem; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
 .weights { display: grid; gap: .5rem; }
 .wbar { display: flex; height: 28px; border-radius: 6px; overflow: hidden; }
 .wbar span { display: flex; align-items: center; justify-content: center; font: 500 .72rem var(--mono); color: var(--surface); }
@@ -195,7 +196,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 .decisions { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--rule); }
 .decisions li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 1.5rem; padding-block: 1.25rem; border-bottom: 1px solid var(--rule); }
 @media (max-width: 700px) { .decisions li { grid-template-columns: minmax(0, 1fr); gap: .5rem; } }
-.decisions h4 { font-size: 1.1rem; font-weight: 700; }
+.decisions h4 { font-size: 1.1rem; font-weight: 700; letter-spacing: -.005em; }
 .decisions .why { font-size: .97rem; display: grid; gap: .5rem; }
 .decisions .why .k { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: .35rem; }
 
@@ -205,6 +206,16 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 .tbl th { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
 .tbl tr.chosen td { background: var(--good-soft); }
 .tbl td:first-child { font-weight: 600; width: 34%; }
+@media (max-width: 640px) {
+  .tbl { min-width: 0; }
+  .tbl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tbl, .tbl tbody, .tbl tr, .tbl td { display: block; width: auto; }
+  .tbl tr { padding: .8rem .2rem; border-bottom: 1px solid var(--rule); }
+  .tbl tr.chosen { background: var(--good-soft); border-radius: 8px; padding-inline: .8rem; }
+  .tbl tr.chosen td { background: none; }
+  .tbl td { padding: .15rem 0; border: 0; }
+  .tbl td:first-child { width: auto; }
+}
 .pill { display: inline-block; font: 500 .7rem var(--mono); padding: .1rem .45rem; border-radius: 999px; }
 .pill-no { background: var(--high-soft); color: var(--high); }
 .pill-yes { background: var(--good-soft); color: var(--good); }
@@ -259,7 +270,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 .outcome { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 @media (max-width: 760px) { .outcome { grid-template-columns: minmax(0, 1fr); } }
 .outcome > div { border-top: 2px solid var(--ink); padding-top: .8rem; display: grid; gap: .3rem; align-content: start; }
-.outcome b { font: 800 2rem var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.outcome b { font: 800 clamp(1.45rem, 2.6vw, 2rem) var(--display); letter-spacing: -.02em; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .outcome span { font-size: .93rem; color: var(--muted); }
 
 .next { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1.1rem 1.25rem; display: grid; gap: .5rem; }
@@ -335,7 +346,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 /* ---------- About / footer ---------- */
 .about { padding-block: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); }
 .about .grid2 p { max-width: 60ch; }
-.about h2 { font-size: var(--step-3); font-weight: 800; margin-bottom: 1rem; }
+.about h2 { font-size: var(--step-3); font-weight: 800; letter-spacing: -.025em; margin-bottom: 1rem; }
 .foot { padding-block: 2rem 3rem; color: var(--muted); font-size: var(--step--1); font-family: var(--mono); }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
 
@@ -354,50 +365,129 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: var(--d, 0ms); }
 .js .reveal.in { opacity: 1; transform: none; }
 
-/* Screenshots enlarge in place. */
+/* Screenshots enlarge in place. Feedback lands on press, not release. */
 .zoom {
   display: block; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit;
   border-radius: 12px; cursor: zoom-in; -webkit-tap-highlight-color: transparent;
   transition: transform 160ms var(--ease-out);
 }
-.zoom:active { transform: scale(.99); }
+.zoom:active { transform: scale(.985); transition-duration: 100ms; }
 .zoom:focus-visible { border-radius: 14px; }
 .phone-shots .zoom, .phone-shots .zoom:focus-visible { border-radius: 30px; }
 @media (hover: hover) and (pointer: fine) {
   .zoom .shot, .zoom .phone-shot { transition: box-shadow 200ms ease; }
   .zoom:hover .shot, .zoom:hover .phone-shot { box-shadow: 0 1px 2px rgba(19,26,39,.08), 0 14px 36px rgba(19,26,39,.12); }
 }
+
+/* Lightbox: one full-viewport layer. The image is the thumbnail, moved by springs and by the finger. */
 .lightbox {
-  padding: 0; border: 0; margin: auto; background: transparent; overflow: visible;
-  max-width: none; max-height: none; cursor: zoom-out;
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden;
+  overscroll-behavior: contain; touch-action: none;
 }
-.lightbox::backdrop { background: rgb(8 11 18 / .78); }
-.lightbox img {
-  display: block; width: auto; height: auto;
-  max-width: min(94vw, 1800px); max-height: 90vh; max-height: 90dvh;
-  border-radius: 12px; box-shadow: 0 24px 80px rgba(0,0,0,.45);
+.lightbox::backdrop { background: transparent; }
+.lb-scrim {
+  position: absolute; inset: 0; opacity: 0; cursor: zoom-out;
+  background: rgb(8 11 18 / .8);
+  -webkit-backdrop-filter: blur(12px) saturate(120%); backdrop-filter: blur(12px) saturate(120%);
+}
+.lb-img {
+  position: absolute; left: 0; top: 0; display: block; max-width: none; max-height: none;
   transform-origin: 0 0; will-change: transform;
+  border-style: solid; background: var(--surface);
+  box-shadow: 0 24px 80px rgba(0,0,0,.45);
+  cursor: grab; user-select: none; -webkit-user-select: none; -webkit-user-drag: none; touch-action: none;
 }
-.lightbox.is-phone img { border-radius: 36px; }
+.lb-img.is-dragging { cursor: grabbing; }
+.lb-close {
+  position: absolute; z-index: 1;
+  top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right));
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  color: #fff; font: 400 22px/1 var(--body); cursor: pointer; opacity: 0;
+  border: 1px solid rgb(255 255 255 / .22);
+  background: rgb(255 255 255 / .12);
+  -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 100ms ease-out, background-color 150ms ease;
+}
+.lb-close:active { transform: scale(.92); background: rgb(255 255 255 / .24); }
+.lb-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 50%; }
+
+/* Top bar: a translucent layer that answers "where am I?". Enters and leaves along the same path. */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: color-mix(in srgb, var(--paper) 74%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  transform: translateY(-100%); visibility: hidden;
+  transition: transform 220ms var(--ease-out), visibility 0s linear 220ms;
+}
+.topbar.is-shown { transform: none; visibility: visible; transition: transform 420ms var(--ease-drawer), visibility 0s; }
+/* Scroll-edge fade where content meets the bar, instead of a hard divider. */
+.topbar::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 14px; pointer-events: none;
+  background: linear-gradient(color-mix(in srgb, var(--ink) 7%, transparent), transparent);
+  opacity: 0; transition: opacity 200ms ease;
+}
+.topbar.is-shown::after { opacity: 1; }
+.topbar-in { display: flex; align-items: center; justify-content: space-between; gap: .75rem; height: 52px; }
+.hero-meta span:not(:last-child)::after { content: "·"; margin-left: .6rem; }
+.tb-name { font: 700 1rem/1 var(--display); letter-spacing: -.015em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.tb-links { display: flex; gap: .15rem; }
+.tb-links a {
+  font: 500 .76rem/1 var(--mono); letter-spacing: .02em; color: var(--muted); text-decoration: none; white-space: nowrap;
+  padding: .55rem .7rem; border-radius: 999px; -webkit-tap-highlight-color: transparent;
+  transition: color 150ms ease, background-color 200ms ease, transform 100ms ease-out;
+}
+.tb-links a[aria-current="true"] { color: var(--ink); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.tb-links a:active, .tb-name:active { transform: scale(.96); }
+@media (hover: hover) and (pointer: fine) { .tb-links a:hover { color: var(--ink); } }
+@media (max-width: 480px) { .tb-about { display: none; } .tb-links a { padding-inline: .55rem; } }
+[id] { scroll-margin-top: 68px; }
+
+@media (prefers-reduced-transparency: reduce) {
+  .topbar { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .lb-scrim { background: rgb(8 11 18 / .94); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .lb-close { background: #2a3040; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  .topbar { background: var(--paper); border-bottom: 1px solid var(--ink); }
+  .topbar::after { display: none; }
+  .lb-close { background: #000; border-color: #fff; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   /* Gentler, not zero: keep fades that aid comprehension, drop movement. */
   html { scroll-behavior: auto; }
   .hero .eyebrow, .hero h1, .hero .lede, .hero-meta, .index-list li { animation-name: fade; animation-duration: 300ms; }
   .js .reveal { transform: none; transition: opacity 300ms ease; }
-  .index-row, .index-row:active, .zoom, .zoom:active, .index-row:hover .arrow { transform: none; }
+  .index-row, .index-row:active, .zoom, .zoom:active, .index-row:hover .arrow, .tb-links a:active, .tb-name:active, .lb-close:active { transform: none; }
+  .topbar { transform: none; opacity: 0; transition: opacity 200ms ease, visibility 0s linear 200ms; }
+  .topbar.is-shown { opacity: 1; transition: opacity 200ms ease, visibility 0s; }
 }
-@media print { .js .reveal { opacity: 1; transform: none; } .hero * , .index-list li { animation: none; } }
+@media print { .topbar { display: none; } .js .reveal { opacity: 1; transform: none; } .hero * , .index-list li { animation: none; } }
+.facts dd .role-title { display: block; font-weight: 600; margin-bottom: .3rem; }
 </style>
 </head>
 <body>
 
-<header class="hero">
+<nav class="topbar" aria-label="Sections">
+  <div class="wrap topbar-in">
+    <a class="tb-name" href="#top">James Rhee</a>
+    <div class="tb-links">
+      <a href="#automation-lab">Automation Lab</a>
+      <a href="#homeflow">HomeFlow</a>
+      <a class="tb-about" href="#about">About</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
   <div class="wrap">
     <p class="eyebrow">Selected work · 2026</p>
     <h1>James Rhee</h1>
-    <p class="lede">I design and build software for health care: <em>intake tools, research apps, and the internal systems that decide what gets built next.</em></p>
-    <p class="hero-meta"><span>Stanford</span><span>Product · Design · Engineering</span><span>Health tech</span></p>
+    <p class="lede">I'm a Stanford student studying Biomedical Computation and Computer Science. I work across engineering, product, and strategy to solve complex problems, <em>with a particular interest in applying AI and technology to healthcare.</em></p>
+    <p class="hero-meta"><span>Stanford University</span><span>AI &amp; Engineering</span><span>Product &amp; Strategy</span><span>Healthcare</span></p>
   </div>
 </header>
 
@@ -407,7 +497,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
       <li>
         <a class="index-row" href="#automation-lab">
           <span class="index-no">01</span>
-          <span class="index-title">Automation Lab Dashboard</span>
+          <span class="index-title">Automation Lab Platform</span>
           <span class="index-sub">Pearl Health · Internal tool</span>
           <span class="index-sub">Intake, ROI scoring, ranked dashboard</span>
           <span class="arrow" aria-hidden="true">↓</span>
@@ -417,8 +507,8 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
         <a class="index-row" href="#homeflow">
           <span class="index-no">02</span>
           <span class="index-title">HomeFlow</span>
-          <span class="index-sub">Stanford CS 342 · Team project</span>
-          <span class="index-sub">iOS research app for BPH surgery outcomes</span>
+          <span class="index-sub">Stanford Urology · Project Manager</span>
+          <span class="index-sub">Remote patient monitoring for BPH surgery outcomes</span>
           <span class="arrow" aria-hidden="true">↓</span>
         </a>
       </li>
@@ -431,8 +521,8 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
   <div class="wrap">
     <div class="case-head">
       <p class="eyebrow">01 · Pearl Health · Automation Lab</p>
-      <h2>Automation Lab Dashboard</h2>
-      <p class="lede">A pipeline that turns an employee's automation idea into a scored, ranked project on one shared dashboard, with nothing to copy or paste along the way.</p>
+      <h2>Automation Lab Platform</h2>
+      <p class="lede">An end-to-end automation management platform that enables Pearl Health to identify, evaluate, prioritize, and execute automation initiatives across the organization. The platform integrates AI-powered intake, financial modeling, risk assessment, and project management into a centralized system.</p>
     </div>
 
     <figure class="lead-shot">
@@ -444,8 +534,9 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
       <div class="body">
 
         <section class="section">
-          <h3>The problem</h3>
-          <p>Employees with an idea for automating part of their job had to touch four places to submit it: a Claude conversation, a Google Doc, a Drive folder, and a Google Form. The ROI of each idea was written as a paragraph, so nothing could be compared or sorted. The working group that picks what to build ranked submissions by judgment alone.</p>
+          <h3>Problem &amp; Opportunity</h3>
+          <p>As Pearl Health expanded its investment in AI and automation, it needed a scalable framework for identifying operational inefficiencies and determining which initiatives to pursue. The existing submission process was fragmented across multiple tools, and inconsistent ROI assessments made it difficult to objectively evaluate opportunities across departments.</p>
+          <p>I set out to streamline the submission process while building a standardized framework for evaluating business impact, technical feasibility, and resource allocation.</p>
           <div class="compare">
             <div class="before">
               <h4>Before</h4>
@@ -469,8 +560,9 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
         </section>
 
         <section class="section">
-          <h3>How it works</h3>
-          <figure>
+          <h3>System Architecture</h3>
+          <p>I designed an automated pipeline leveraging Pearl Health's existing technology infrastructure. The architecture minimizes operational overhead, eliminates manual data transfers, and avoids introducing additional vendors or data security risks.</p>
+          <figure class="pipeline">
             <div class="scroll">
               <div class="diagram">
                 <svg viewBox="0 0 980 300" role="img" aria-labelledby="pipeTitle">
@@ -554,8 +646,9 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
         </section>
 
         <section class="section">
-          <h3>Making ideas comparable</h3>
-          <p>The core design problem was turning a conversation into numbers people would trust. Every dollar figure comes from the submitter's own answers: volume, minutes per task, people involved, rework rate. A salary band converts to an hourly rate with fixed arithmetic, so two ideas from different teams are priced the same way.</p>
+          <h3>Evaluation &amp; Prioritization Framework</h3>
+          <p>A central challenge was developing a consistent methodology for evaluating automation opportunities across different business functions. I designed a standardized financial model that translates operational inputs into comparable estimates of cost savings, revenue generation, implementation costs, and payback periods.</p>
+          <p>Every dollar figure comes from the submitter's own answers: volume, minutes per task, people involved, rework rate. A salary band converts to an hourly rate with fixed arithmetic, so two ideas from different teams are priced the same way.</p>
           <div class="score-grid">
             <div class="score">
               <p class="eyebrow">Annual value</p>
@@ -597,38 +690,38 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
         </section>
 
         <section class="section">
-          <h3>Key decisions</h3>
+          <h3>Product &amp; Engineering Decisions</h3>
           <ol class="decisions">
             <li>
-              <h4>Let Claude estimate what the submitter can't know</h4>
+              <h4>AI-Assisted Technical Estimation</h4>
               <div class="why">
                 <p><span class="k">Problem</span>Build hours, upkeep hours and post-launch reviewers are unknowable to a submitter. Leaving them blank meant no ranking until a kickoff meeting.</p>
                 <p><span class="k">Decision</span>Claude estimates the four fields at intake, each tagged as a preliminary estimate with a one-sentence basis. The Lab corrects them in the Sheet later, and the ranking updates immediately.</p>
               </div>
             </li>
             <li>
-              <h4>Live formulas instead of stored numbers</h4>
+              <h4>Dynamic Financial Modeling</h4>
               <div class="why">
                 <p><span class="k">Problem</span>Inputs change after kickoff. Stored results would go stale silently.</p>
                 <p><span class="k">Decision</span>Ingestion writes every ROI output as a formula that points at the row's own inputs, and later updates touch only the inputs. One correction recalculates everything downstream.</p>
               </div>
             </li>
             <li>
-              <h4>Flag only the gaps that block a ranking</h4>
+              <h4>Intelligent Data Validation</h4>
               <div class="why">
                 <p><span class="k">Problem</span>Almost every submission is missing something. Flagging all of it would bury the gaps that matter.</p>
                 <p><span class="k">Decision</span>Two lists: every missing input, and the narrow subset that stops the ROI or a filter from being computed. Only the second marks a card "Incomplete", and those cards show "—" for priority instead of looking low priority.</p>
               </div>
             </li>
             <li>
-              <h4>A cross-check for submissions that fail silently</h4>
+              <h4>Submission Reliability &amp; Error Handling</h4>
               <div class="why">
                 <p><span class="k">Problem</span>A chat assistant can't be forced to call its file-creation tool every time. A dropped submission would simply never appear.</p>
                 <p><span class="k">Decision</span>A tiny pre-filled confirmation form, sent by the submitter. If no matching file exists in the intake folder, the idea lands in a Needs Review queue on the dashboard.</p>
               </div>
             </li>
             <li>
-              <h4>The server enforces access, not the UI</h4>
+              <h4>Server-Side Access Control</h4>
               <div class="why">
                 <p><span class="k">Problem</span>Viewers and Lab members share one page. Hidden buttons alone would let a viewer call edit functions from the browser console.</p>
                 <p><span class="k">Decision</span>Every write re-checks the caller's role on the server. Lab-only fields such as comments and estimate reasoning are deleted from a viewer's data before it is sent.</p>
@@ -638,7 +731,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
         </section>
 
         <section class="section">
-          <h3>Removing the last manual step</h3>
+          <h3>Automating the Intake Pipeline</h3>
           <p>Version 5 still asked the submitter to copy Claude's output into a form. I compared six ways to remove that step. The constraint that ruled most of them out was health data: submissions can contain PHI, so anything that moved content to a new vendor or outside existing agreements was off the table.</p>
           <div class="scroll">
             <table class="tbl">
@@ -656,8 +749,8 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
         </section>
 
         <section class="section">
-          <h3>The dashboard</h3>
-          <p>The working group opens one page to see every idea. Cards lead with the numbers people scan for (priority, urgency, risk, status, ROI), and the details sit one click away. Lab members edit status, owner and due dates in place; filters show live counts; a calendar tab supports drag to reschedule.</p>
+          <h3>Platform Design</h3>
+          <p>I designed and developed a centralized interface that supports both organizational visibility and project execution. The platform enables stakeholders to evaluate opportunities through standardized metrics, while Automation Lab members can manage ownership, dependencies, timelines, financial estimates, and project status within the same environment.</p>
           <figure>
             <button class="zoom" type="button" aria-haspopup="dialog"><img class="shot" src="shots/dash-submissions.jpg" width="1800" height="1250" alt="Submissions tab: a faceted filter sidebar with live counts beside ranked project cards showing urgency, risk, ROI, priority, owner and next due date."></button>
             <figcaption>The Submissions tab. Filters show live counts, and each card leads with urgency, risk, ROI and priority. A missing due date turns amber with "Add a date".</figcaption>
@@ -696,8 +789,8 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
         </section>
 
         <section class="section">
-          <h3>Iteration</h3>
-          <p>I shipped the intake and scoring in versions and kept a written record of each decision and what it replaced, so the team could see why the system works the way it does.</p>
+          <h3>Product Development</h3>
+          <p>I iteratively developed the platform, refining its intake process, financial models, prioritization methodology, and user experience. Each iteration addressed limitations in the previous design while balancing business requirements, technical feasibility, and usability.</p>
           <ol class="versions">
             <li><span class="v">v2</span><div><b>Structured intake</b><p>A guided Claude conversation produces a consistent intake form.</p></div></li>
             <li><span class="v">v3</span><div><b>Real taxonomies</b><p>Department, bottleneck type, data source, systems touched and more, so ideas can be filtered.</p></div></li>
@@ -709,14 +802,14 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
         </section>
 
         <section class="section">
-          <h3>Outcome</h3>
+          <h3>Impact &amp; Outcomes</h3>
           <div class="outcome">
-            <div><b>4 → 1</b><span>Tools a submitter touches, down to one conversation plus a pre-filled confirmation.</span></div>
-            <div><b>Live</b><span>Deployed as a Google Workspace web app and tested end to end.</span></div>
-            <div><b>Every idea</b><span>Scored on the same ROI, risk and priority model, with blocking gaps flagged on arrival.</span></div>
+            <div><b>4 → 1</b><span>Tools required for employee intake</span></div>
+            <div><b>End-to-end</b><span>Automated submission and evaluation pipeline</span></div>
+            <div><b>Standardized</b><span>Financial, risk, and priority assessment</span></div>
           </div>
           <div class="next">
-            <p class="eyebrow">What I'd do next</p>
+            <p class="eyebrow">Future Development</p>
             <ul>
               <li>Remove ROI inputs from the viewer's data on the server, not just hide them in the UI. This is a known follow-up.</li>
               <li>Move submission to a model hosted inside the existing cloud agreement, once coverage is confirmed, so submissions arrive instantly instead of within five minutes.</li>
@@ -728,7 +821,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 
       <aside>
         <dl class="facts">
-          <div><dt>Role</dt><dd>Product owner and builder. I wrote the PRD and designed the ROI model, the intake, the ingestion and the dashboard.</dd></div>
+          <div><dt>Role</dt><dd><span class="role-title">Product Management &amp; Full-Stack Engineering</span>Owned the end-to-end product lifecycle, including requirements definition, financial modeling, system architecture, interface design, and technical implementation.</dd></div>
           <div><dt>Where</dt><dd>Pearl Health, Automation Lab</dd></div>
           <div><dt>When</dt><dd>2026</dd></div>
           <div><dt>Users</dt><dd>Employees submitting ideas, the working group ranking them, and the Lab building them</dd></div>
@@ -744,9 +837,9 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 <article class="case" id="homeflow">
   <div class="wrap">
     <div class="case-head">
-      <p class="eyebrow">02 · Stanford CS 342 · Building for Digital Health</p>
-      <h2>HomeFlow</h2>
-      <p class="lede">An iOS research app that measures how patients with an enlarged prostate actually do at home, before and after surgery, by collecting urinary flow, activity and sleep passively.</p>
+      <p class="eyebrow">02 · Stanford Urology · Project Manager</p>
+      <h2>HomeFlow — Remote Patient Monitoring</h2>
+      <p class="lede">A remote patient monitoring application developed in collaboration with Stanford Medicine to evaluate the effectiveness of surgical interventions for benign prostatic hyperplasia (BPH). The application integrates wearable technology and connected medical devices to collect longitudinal patient health data before and after surgery.</p>
     </div>
 
     <div class="lead-shot">
@@ -766,13 +859,15 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
       <div class="body">
 
         <section class="section">
-          <h3>The problem</h3>
-          <p>Patients with benign prostatic hyperplasia (BPH) who have bladder outlet surgery are judged by clinic tests and a symptom questionnaire, the International Prostate Symptom Score (IPSS). Neither shows how someone voids, moves and sleeps day to day. Researchers can't say with objective data whether surgery improved daily life, or for whom.</p>
-          <p>HomeFlow enrolls patients from their phone and collects that data at home over the weeks around surgery. A smart uroflow device records each void, the Apple Watch records activity and sleep, and the app collects the IPSS over time.</p>
+          <h3>Clinical Problem</h3>
+          <p>Traditional assessments of BPH surgical outcomes rely on periodic clinical measurements and patient-reported symptom questionnaires. These methods provide limited insight into patients' daily urinary function, physical activity, and sleep outside the clinical setting.</p>
+          <p>HomeFlow was developed to address this limitation by integrating objective, longitudinal health measurements into the surgical outcomes research process.</p>
         </section>
 
         <section class="section">
-          <h3>What the team built</h3>
+          <h3>Product Overview</h3>
+          <p>Our team translated clinical research requirements into a patient-facing mobile application that supports study enrollment, informed consent, medical history collection, remote health monitoring, and secure research data collection.</p>
+          <p>The platform integrates Apple HealthKit and Throne's connected uroflow device to capture objective health measurements throughout the study period.</p>
           <div class="prose">
             <ul>
               <li><b>Enrollment:</b> eligibility screening, informed consent, and HealthKit and device permissions in the app.</li>
@@ -784,22 +879,22 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
         </section>
 
         <section class="section">
-          <h3>What I built</h3>
+          <h3>My Contributions</h3>
           <div class="mine">
             <div>
-              <span class="loc">Accounts</span>
-              <h4>Sign-in and sign-up</h4>
-              <p>Email and Google sign-in on Firebase, with login and signup screens, an auth context, and unit tests for the account service.</p>
+              <span class="loc">Firebase sign-in</span>
+              <h4>Authentication &amp; Account Management</h4>
+              <p>Developed the application's authentication infrastructure using Firebase, implementing secure account creation, sign-in, and session management through a modular backend architecture.</p>
             </div>
             <div>
-              <span class="loc">Adherence</span>
-              <h4>48-hour sync reminders</h4>
-              <p>If no new watch or uroflow data has arrived in 48 hours, the patient gets a plain-language nudge for that device.</p>
+              <span class="loc">48-hour sync reminders</span>
+              <h4>Patient Adherence &amp; Data Monitoring</h4>
+              <p>Engineered an automated monitoring system that identifies gaps in wearable and uroflow data collection and delivers device-specific reminders to support patient adherence and research data completeness.</p>
             </div>
             <div>
-              <span class="loc">Home screen</span>
-              <h4>Wellness dashboard</h4>
-              <p>A redesign around where the patient is in the study: surgery date, study timeline, a 7-day flow chart and Apple Health summaries.</p>
+              <span class="loc">Home screen redesign</span>
+              <h4>Patient Experience &amp; Data Visualization</h4>
+              <p>Redesigned the patient-facing dashboard around the surgical research timeline, integrating health metrics, urinary flow visualizations, and study milestones into a cohesive interface.</p>
             </div>
           </div>
         </section>
@@ -833,31 +928,31 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
         </section>
 
         <section class="section">
-          <h3>Key decisions</h3>
+          <h3>Product &amp; Engineering Decisions</h3>
           <ol class="decisions">
             <li>
-              <h4>Keep Firebase behind the app's account interface</h4>
+              <h4>Modular Backend Architecture</h4>
               <div class="why">
                 <p><span class="k">Problem</span>The study's backend was still being decided, and the codebase rule is that screens never import a backend directly.</p>
                 <p><span class="k">Decision</span>I added Firebase as one implementation of the existing account service, selected through the backend factory. Screens keep calling the same interface, so swapping the backend later doesn't touch the UI.</p>
               </div>
             </li>
             <li>
-              <h4>Missing data is the study's biggest risk</h4>
+              <h4>Research Data Integrity</h4>
               <div class="why">
                 <p><span class="k">Problem</span>Passive collection only works if patients wear the watch and use the device. A gap of a few days weakens the before-and-after comparison.</p>
                 <p><span class="k">Decision</span>Check both sources whenever the app opens and schedule a reminder per source at the 48-hour mark. Daily data completeness is one of the study's success metrics, so this protects it directly.</p>
               </div>
             </li>
             <li>
-              <h4>Don't nag</h4>
+              <h4>Patient-Centered Notification Design</h4>
               <div class="why">
                 <p><span class="k">Problem</span>Patients recovering from surgery will turn off an app that over-notifies.</p>
                 <p><span class="k">Decision</span>At most one immediate reminder per device per day. If the data check itself fails, the app assumes data exists and stays quiet rather than sending a false alarm.</p>
               </div>
             </li>
             <li>
-              <h4>Make 48 hours testable in seconds</h4>
+              <h4>Testing &amp; Developer Infrastructure</h4>
               <div class="why">
                 <p><span class="k">Problem</span>Waiting two days to see a reminder makes the feature impossible to demo or debug.</p>
                 <p><span class="k">Decision</span>I added developer tools in the profile screen that trigger the check and fire each reminder on demand.</p>
@@ -867,14 +962,14 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
         </section>
 
         <section class="section">
-          <h3>Outcome</h3>
+          <h3>Impact &amp; Outcomes</h3>
           <div class="outcome">
-            <div><b>3</b><span>Features I shipped to the main app: accounts, sync reminders and the home screen.</span></div>
-            <div><b>2</b><span>Data sources monitored for gaps: Apple Watch and the uroflow device.</span></div>
-            <div><b>iOS</b><span>Native build with HealthKit, Firebase and local notifications, from an Expo codebase.</span></div>
+            <div><b>6 weeks</b><span>Product development timeline</span></div>
+            <div><b>2</b><span>Connected health data sources</span></div>
+            <div><b>iOS</b><span>Integrated patient monitoring application</span></div>
           </div>
           <div class="next">
-            <p class="eyebrow">What I'd do next</p>
+            <p class="eyebrow">Future Development</p>
             <ul>
               <li>Measure whether reminders improve daily data completeness, by comparing gaps before and after a reminder.</li>
               <li>Let the research team tune the reminder window per study instead of fixing it at 48 hours.</li>
@@ -886,7 +981,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 
       <aside>
         <dl class="facts">
-          <div><dt>Role</dt><dd>Engineer and designer on a team. I owned accounts, data-sync reminders and the home screen redesign.</dd></div>
+          <div><dt>Role</dt><dd><span class="role-title">Product Management &amp; Mobile Engineering</span>Collaborated with physicians, clinical researchers, and engineers to translate clinical objectives into product requirements and technical solutions. Owned the development of authentication infrastructure, patient adherence systems, and the patient-facing dashboard redesign.</dd></div>
           <div><dt>Team</dt><dd>Stream Team, Stanford CS 342</dd></div>
           <div><dt>When</dt><dd>Jan – Mar 2026</dd></div>
           <div><dt>Users</dt><dd>BPH patients before and after surgery; clinical researchers</dd></div>
@@ -904,8 +999,9 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
       <div>
         <h2>About</h2>
         <div class="prose">
-          <p>I work where health care's paperwork meets software. My projects start with a process people do by hand and end with a system that's structured, measurable and safe for health data.</p>
-          <p>I like owning the whole arc: the requirements doc, the scoring model, the interface, and the code that runs it.</p>
+          <p>I'm a Stanford undergraduate studying Biomedical Computation and Computer Science, passionate about building technology that improves healthcare.</p>
+          <p>I thrive at the intersection of disciplines, working with clinicians, engineers, and business leaders to identify meaningful problems and develop practical solutions. My experience spans artificial intelligence, software engineering, clinical research, product development, and business strategy.</p>
+          <p>I'm particularly interested in the entire process of building a product: understanding the problem, defining requirements, evaluating trade-offs, developing the technology, and delivering a solution that creates tangible value.</p>
         </div>
       </div>
     </div>
@@ -915,7 +1011,11 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 <footer class="foot">
   <div class="wrap"><span>James Rhee</span><span>Screenshots use test data with placeholder names. No patient or real company data appears on this page.</span></div>
 </footer>
-<dialog class="lightbox" aria-label="Enlarged screenshot"><img alt=""></dialog>
+<dialog class="lightbox" aria-label="Enlarged screenshot">
+  <div class="lb-scrim"></div>
+  <img class="lb-img" alt="" draggable="false">
+  <button class="lb-close" type="button" aria-label="Close">&#x2715;</button>
+</dialog>
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -934,60 +1034,198 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
     targets.forEach(el => io.observe(el));
   } else targets.forEach(el => el.classList.add('in'));
 
-  /* Lightbox: the image grows out of the thumbnail and shrinks back into it. */
-  const box = document.querySelector('.lightbox');
-  const big = box.querySelector('img');
-  let thumb = null, anim = null, bd = null, closing = false;
+  /* Top bar: appears once the hero is gone; tracks the section you're reading. */
+  const bar = document.querySelector('.topbar');
+  const links = [...bar.querySelectorAll('.tb-links a')];
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => bar.classList.toggle('is-shown', !e.isIntersecting))
+      .observe(document.querySelector('.hero'));
+    const secIO = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => a.getAttribute('href') === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    }), { rootMargin: '-40% 0px -55% 0px' });
+    ['automation-lab', 'homeflow', 'about'].forEach(id => secIO.observe(document.getElementById(id)));
+  }
 
-  const flip = (from, to) => {
-    const dx = from.left - to.left, dy = from.top - to.top, s = from.width / to.width;
-    return `translate(${dx}px, ${dy}px) scale(${s})`;
-  };
-  const visible = r => r.bottom > 0 && r.top < innerHeight;
+  /* ---------- Lightbox ----------
+     The enlarged image is the thumbnail: it grows out of it and returns to it.
+     Motion runs on springs that always start from the live on-screen value and keep their velocity,
+     so it can be grabbed, reversed or thrown at any moment. Drag it away (any direction) to dismiss. */
+  const box = document.querySelector('.lightbox');
+  const scrim = box.querySelector('.lb-scrim');
+  const img = box.querySelector('.lb-img');
+  const closeBtn = box.querySelector('.lb-close');
+
+  const AXES = ['x', 'y', 's', 'o'];
+  const st = { x: 0, y: 0, s: 1, o: 1, vx: 0, vy: 0, vs: 0, vo: 0 };   // presentation value + velocity
+  let target = null, spring = null, onRest = null, raf = 0, last = 0;
+  let thumb = null, L = null, geo = null, isOpen = false, closing = false, drag = null, openRef = 1;
+
+  const REST = { x: 0, y: 0, s: 1, o: 1 };
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  // Apple's momentum projection (exponential decay), not v²/2a.
+  const project = (v, d = 0.998) => (v / 1000) * d / (1 - d);
+  // Distance from rest, counting scale as distance, used to drive the scrim and close button.
+  const dist = t => Math.hypot(t.x, t.y, (1 - t.s) * (L ? L.w : 1));
+
+  function render() {
+    const s = Math.max(st.s, 0.02);
+    img.style.transform = `translate3d(${st.x}px, ${st.y}px, 0) scale(${s})`;
+    // Counter-scale border and radius so they read the same as the thumbnail's at every size.
+    img.style.borderWidth = geo.bw / s + 'px';
+    img.style.borderRadius = geo.r / s + 'px';
+    img.style.opacity = st.o;
+    const open = (1 - clamp(dist(st) / openRef, 0, 1)) * clamp(st.o, 0, 1);
+    scrim.style.opacity = open;
+    closeBtn.style.opacity = open;
+  }
+
+  // Spring: response (s) = how fast it gets there; damping 1 = no overshoot.
+  function animateTo(t, { response = 0.4, damping = 1 } = {}, done) {
+    target = t; spring = { k: (2 * Math.PI / response) ** 2, c: 4 * Math.PI * damping / response }; onRest = done || null;
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+  }
+  function stop() { cancelAnimationFrame(raf); raf = 0; target = null; onRest = null; }
+  function tick(now) {
+    let dt = Math.min((now - last) / 1000, 1 / 30); last = now;
+    const h = 1 / 480;
+    while (dt > 0) {
+      const d = Math.min(h, dt); dt -= d;
+      for (const a of AXES) {
+        const v = 'v' + a;
+        st[v] += (-spring.k * (st[a] - target[a]) - spring.c * st[v]) * d;
+        st[a] += st[v] * d;
+      }
+    }
+    const settled = Math.abs(st.x - target.x) < 0.3 && Math.abs(st.y - target.y) < 0.3 &&
+      Math.abs(st.s - target.s) < 0.0008 && Math.abs(st.o - target.o) < 0.004 &&
+      Math.hypot(st.vx, st.vy) < 4 && Math.abs(st.vs) < 0.01 && Math.abs(st.vo) < 0.05;
+    if (settled) {
+      for (const a of AXES) { st[a] = target[a]; st['v' + a] = 0; }
+      render(); raf = 0; const cb = onRest; target = null; onRest = null; cb?.();
+      return;
+    }
+    render(); raf = requestAnimationFrame(tick);
+  }
+
+  function layout() {
+    const nw = thumb.naturalWidth || +thumb.getAttribute('width');
+    const nh = thumb.naturalHeight || +thumb.getAttribute('height');
+    const W = box.clientWidth, H = box.clientHeight;
+    const k = Math.min(Math.min(W * 0.94, 1800) / nw, (H * 0.9) / nh, 1);
+    const w = Math.round(nw * k), h = Math.round(nh * k);
+    L = { left: Math.round((W - w) / 2), top: Math.round((H - h) / 2), w, h };
+    img.style.width = w + 'px'; img.style.height = h + 'px';
+    img.style.left = L.left + 'px'; img.style.top = L.top + 'px';
+  }
+  function thumbState() {
+    const r = thumb.getBoundingClientRect();
+    return { x: r.left - L.left, y: r.top - L.top, s: r.width / L.w, o: 1,
+             visible: r.bottom > 0 && r.top < innerHeight && r.width > 0 };
+  }
 
   function open(btn, viaKeyboard) {
+    stop();
     thumb = btn.querySelector('img');
-    big.src = thumb.currentSrc || thumb.src;
-    big.alt = thumb.alt;
-    // Size it up front so the first frame of the animation is measured correctly, even before decode.
-    const nw = thumb.naturalWidth || +thumb.getAttribute('width'), nh = thumb.naturalHeight || +thumb.getAttribute('height');
-    const k = Math.min(Math.min(innerWidth * .94, 1800) / nw, innerHeight * .9 / nh, 1);
-    big.style.width = Math.round(nw * k) + 'px'; big.style.height = Math.round(nh * k) + 'px';
-    box.classList.toggle('is-phone', thumb.classList.contains('phone-shot'));
+    img.src = thumb.currentSrc || thumb.src;
+    img.alt = thumb.alt;
+    const cs = getComputedStyle(thumb);
+    geo = { bw: parseFloat(cs.borderTopWidth) || 0, r: parseFloat(cs.borderTopLeftRadius) || 0 };
+    img.style.borderColor = cs.borderTopColor;
     box.showModal();
-    if (viaKeyboard) return;               // keyboard actions are instant
-    const to = big.getBoundingClientRect(), from = thumb.getBoundingClientRect();
-    anim?.cancel();
+    layout();
+    isOpen = true; closing = false;
+    const t = thumbState();
+    openRef = Math.min(Math.max(dist(t), 1), innerHeight * 0.6);
+    thumb.style.visibility = 'hidden';
+    if (viaKeyboard) { Object.assign(st, REST, { vx: 0, vy: 0, vs: 0, vo: 0 }); render(); return; }   // keyboard: instant
     if (reduce.matches) {
-      anim = big.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease' });
-    } else {
-      anim = big.animate([{ transform: flip(from, to) }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
+      Object.assign(st, REST, { o: 0, vx: 0, vy: 0, vs: 0, vo: 0 }); render();
+      animateTo(REST, { response: 0.25 });
+      return;
     }
-    bd?.cancel();
-    try { bd = box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out', pseudoElement: '::backdrop' }); } catch (_) {}
+    Object.assign(st, t, { vx: 0, vy: 0, vs: 0, vo: 0 }); render();
+    animateTo(REST, { response: 0.42, damping: 1 });
   }
 
-  function close() {
-    if (closing || !box.open) return;
-    closing = true;
-    const to = big.getBoundingClientRect(), from = thumb.getBoundingClientRect();
-    const done = () => { box.close(); bd?.cancel(); closing = false; };
-    anim?.cancel();
-    // Exit is faster than enter. If the thumbnail has scrolled away, just fade.
-    anim = (!reduce.matches && visible(from))
-      ? big.animate([{ transform: 'none' }, { transform: flip(from, to) }], { duration: 260, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' })
-      : big.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: reduce.matches ? 'none' : 'scale(.97)' }], { duration: 180, easing: 'ease-out', fill: 'forwards' });
-    bd?.cancel();
-    try { bd = box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-out', fill: 'forwards', pseudoElement: '::backdrop' }); } catch (_) {}
-    const a = anim;
-    a.onfinish = () => { a.cancel(); done(); };
+  function finish() {
+    stop();
+    if (thumb) thumb.style.visibility = '';
+    isOpen = false; closing = false; drag = null;
+    if (box.open) box.close();
+    thumb?.closest('.zoom')?.focus({ preventScroll: true });
   }
+
+  // Close from wherever the image is right now, keeping its velocity.
+  function close() {
+    if (!isOpen) return;
+    closing = true;
+    const t = thumbState();
+    if (reduce.matches) return animateTo({ x: st.x, y: st.y, s: st.s, o: 0 }, { response: 0.2 }, finish);
+    if (!t.visible) {
+      // The thumbnail has scrolled off: carry on in the throw direction and fade.
+      const dir = Math.sign(st.vy || st.y || 1);
+      return animateTo({ x: st.x + project(st.vx) * 0.25, y: st.y + dir * innerHeight * 0.35, s: st.s * 0.9, o: 0 }, { response: 0.35 }, finish);
+    }
+    animateTo({ x: t.x, y: t.y, s: t.s, o: 1 }, { response: 0.38, damping: 1 }, finish);
+  }
+  function reopen() { closing = false; animateTo(REST, { response: 0.38, damping: 1 }); }
+  const toggle = () => (closing ? reopen() : close());
 
   document.querySelectorAll('.zoom').forEach(btn =>
     btn.addEventListener('click', e => open(btn, e.detail === 0)));
-  box.addEventListener('click', close);
-  box.addEventListener('close', () => { closing = false; thumb?.closest('.zoom')?.focus({ preventScroll: true }); });
-  // Escape uses the native, instant close.
+  scrim.addEventListener('click', toggle);
+  closeBtn.addEventListener('click', e => (e.detail === 0 ? finish() : close()));
+  box.addEventListener('cancel', e => { e.preventDefault(); finish(); });   // Escape: instant
+  box.addEventListener('wheel', e => e.preventDefault(), { passive: false });
+  addEventListener('resize', () => { if (isOpen && !closing && !drag) { layout(); stop(); Object.assign(st, REST); render(); } });
+
+  // Direct manipulation: grab mid-flight, track 1:1 from the grab point, hand off velocity on release.
+  img.addEventListener('pointerdown', e => {
+    if (!isOpen || e.button !== 0) return;
+    e.preventDefault();
+    img.setPointerCapture(e.pointerId);
+    stop();                                    // freeze at the live value; never jump to a target
+    const s = st.s;
+    drag = {
+      id: e.pointerId, x0: e.clientX, y0: e.clientY, moved: false, s0: s,
+      qx: (e.clientX - L.left - st.x) / s, qy: (e.clientY - L.top - st.y) / s,   // grab point in image space
+      hist: [{ t: e.timeStamp, x: e.clientX, y: e.clientY }],
+    };
+  });
+  img.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if (!drag.moved) {
+      if (Math.hypot(dx, dy) < 8) return;     // small hysteresis before committing to a drag
+      drag.moved = true; img.classList.add('is-dragging');
+    }
+    // Shrink as it's pulled away: the in-between frames hint at where it's going.
+    const pull = clamp(Math.hypot(dx, dy) / (innerHeight * 0.6), 0, 1);
+    const s = drag.s0 * (1 - 0.28 * pull);
+    st.s = s;
+    st.x = e.clientX - L.left - s * drag.qx;   // keep the grabbed point under the pointer
+    st.y = e.clientY - L.top - s * drag.qy;
+    render();
+    drag.hist.push({ t: e.timeStamp, x: e.clientX, y: e.clientY });
+    while (drag.hist.length > 2 && e.timeStamp - drag.hist[0].t > 90) drag.hist.shift();
+  });
+  function release(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null;
+    img.classList.remove('is-dragging');
+    if (!d.moved) return toggle();            // a tap: close (or reopen if it was already closing)
+    const a = d.hist[0], b = d.hist[d.hist.length - 1];
+    const dt = Math.max((b.t - a.t) / 1000, 1 / 120);
+    const vx = e.type === 'pointercancel' ? 0 : (b.x - a.x) / dt;
+    const vy = e.type === 'pointercancel' ? 0 : (b.y - a.y) / dt;
+    st.vx = vx; st.vy = vy; st.vs = 0;         // velocity handoff: no seam between drag and spring
+    const px = (b.x - d.x0) + project(vx), py = (b.y - d.y0) + project(vy);
+    if (Math.hypot(px, py) > Math.min(innerWidth, innerHeight) * 0.22) close();
+    else { closing = false; animateTo(REST, { response: 0.32, damping: 0.82 }); }  // momentum preceded it: a touch of bounce
+  }
+  img.addEventListener('pointerup', release);
+  img.addEventListener('pointercancel', release);
 })();
 </script>
 </body>
