@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>document.documentElement.classList.add('js');</script>
 <style>
 /* Layout: case-file editorial. A wide reading column with a narrow margin column for facts; stacks to one column on phones. */
 :root {
@@ -38,6 +39,11 @@
   --step-2: 1.625rem;
   --step-3: 2.25rem;
   --step-4: clamp(2.75rem, 7vw, 5.25rem);
+
+  /* Motion: strong custom curves; the built-in easings are too weak. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -60,7 +66,6 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 body {
   background: var(--paper);
   color: var(--ink);
@@ -102,13 +107,20 @@ p { margin: 0; }
   display: grid; grid-template-columns: 3.5rem minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) 2rem;
   gap: 1rem; align-items: baseline; padding-block: 1.25rem;
   color: inherit; text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transform-origin: left center;
+  transition: transform 160ms var(--ease-out);
 }
-.index-row:hover .index-title { color: var(--accent); }
-.index-row:hover .arrow { transform: translateY(3px); }
+.index-row:active { transform: scale(.985); }
+.index-row:focus-visible .index-title { color: var(--accent); }
+@media (hover: hover) and (pointer: fine) {
+  .index-row:hover .index-title { color: var(--accent); }
+  .index-row:hover .arrow { transform: translateY(3px); }
+}
 .index-no { font-family: var(--mono); font-size: var(--step--1); color: var(--muted); }
-.index-title { font-family: var(--display); font-weight: 700; font-size: var(--step-2); line-height: 1.15; transition: color .15s; }
+.index-title { font-family: var(--display); font-weight: 700; font-size: var(--step-2); line-height: 1.15; transition: color 150ms ease; }
 .index-sub { color: var(--muted); font-size: .95rem; }
-.arrow { font-family: var(--mono); color: var(--accent); transition: transform .15s; justify-self: end; }
+.arrow { font-family: var(--mono); color: var(--accent); transition: transform 200ms var(--ease-out); justify-self: end; }
 @media (max-width: 760px) {
   .index-row { grid-template-columns: 2.5rem minmax(0, 1fr) 1.5rem; }
   .index-row .index-sub { grid-column: 2; }
@@ -326,6 +338,56 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 .about h2 { font-size: var(--step-3); font-weight: 800; margin-bottom: 1rem; }
 .foot { padding-block: 2rem 3rem; color: var(--muted); font-size: var(--step--1); font-family: var(--mono); }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+
+/* ---------- Motion ---------- */
+/* Hero: one entrance on first load, short non-uniform stagger. */
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes fade { from { opacity: 0; } }
+.hero .eyebrow, .hero h1, .hero .lede, .hero-meta, .index-list li { animation: rise 700ms var(--ease-out) both; }
+.hero h1 { animation-delay: 50ms; }
+.hero .lede { animation-delay: 110ms; }
+.hero-meta { animation-delay: 160ms; }
+.index-list li:nth-child(1) { animation-delay: 210ms; }
+.index-list li:nth-child(2) { animation-delay: 250ms; }
+
+/* Figures settle in once as they scroll into view. Only hidden when JS is running, so nothing is lost without it. */
+.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: var(--d, 0ms); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* Screenshots enlarge in place. */
+.zoom {
+  display: block; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit;
+  border-radius: 12px; cursor: zoom-in; -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms var(--ease-out);
+}
+.zoom:active { transform: scale(.99); }
+.zoom:focus-visible { border-radius: 14px; }
+.phone-shots .zoom, .phone-shots .zoom:focus-visible { border-radius: 30px; }
+@media (hover: hover) and (pointer: fine) {
+  .zoom .shot, .zoom .phone-shot { transition: box-shadow 200ms ease; }
+  .zoom:hover .shot, .zoom:hover .phone-shot { box-shadow: 0 1px 2px rgba(19,26,39,.08), 0 14px 36px rgba(19,26,39,.12); }
+}
+.lightbox {
+  padding: 0; border: 0; margin: auto; background: transparent; overflow: visible;
+  max-width: none; max-height: none; cursor: zoom-out;
+}
+.lightbox::backdrop { background: rgb(8 11 18 / .78); }
+.lightbox img {
+  display: block; width: auto; height: auto;
+  max-width: min(94vw, 1800px); max-height: 90vh; max-height: 90dvh;
+  border-radius: 12px; box-shadow: 0 24px 80px rgba(0,0,0,.45);
+  transform-origin: 0 0; will-change: transform;
+}
+.lightbox.is-phone img { border-radius: 36px; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Gentler, not zero: keep fades that aid comprehension, drop movement. */
+  html { scroll-behavior: auto; }
+  .hero .eyebrow, .hero h1, .hero .lede, .hero-meta, .index-list li { animation-name: fade; animation-duration: 300ms; }
+  .js .reveal { transform: none; transition: opacity 300ms ease; }
+  .index-row, .index-row:active, .zoom, .zoom:active, .index-row:hover .arrow { transform: none; }
+}
+@media print { .js .reveal { opacity: 1; transform: none; } .hero * , .index-list li { animation: none; } }
 </style>
 </head>
 <body>
@@ -374,7 +436,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
     </div>
 
     <figure class="lead-shot">
-      <img class="shot" src="shots/dash-overview.jpg" width="1800" height="1250" alt="Automation Lab Dashboard overview tab: stat tiles, pipeline value by status, a weekly schedule strip, and portfolio breakdown bars.">
+      <button class="zoom" type="button" aria-haspopup="dialog"><img class="shot" src="shots/dash-overview.jpg" width="1800" height="1250" alt="Automation Lab Dashboard overview tab: stat tiles, pipeline value by status, a weekly schedule strip, and portfolio breakdown bars."></button>
       <figcaption>The Overview tab: pipeline value by stage, what's due this week, and where requests come from. Screenshots on this page are the real dashboard code, loaded with the project's non-PHI test submissions; people's names are placeholders.</figcaption>
     </figure>
 
@@ -597,16 +659,16 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
           <h3>The dashboard</h3>
           <p>The working group opens one page to see every idea. Cards lead with the numbers people scan for (priority, urgency, risk, status, ROI), and the details sit one click away. Lab members edit status, owner and due dates in place; filters show live counts; a calendar tab supports drag to reschedule.</p>
           <figure>
-            <img class="shot" src="shots/dash-submissions.jpg" width="1800" height="1250" alt="Submissions tab: a faceted filter sidebar with live counts beside ranked project cards showing urgency, risk, ROI, priority, owner and next due date.">
+            <button class="zoom" type="button" aria-haspopup="dialog"><img class="shot" src="shots/dash-submissions.jpg" width="1800" height="1250" alt="Submissions tab: a faceted filter sidebar with live counts beside ranked project cards showing urgency, risk, ROI, priority, owner and next due date."></button>
             <figcaption>The Submissions tab. Filters show live counts, and each card leads with urgency, risk, ROI and priority. A missing due date turns amber with "Add a date".</figcaption>
           </figure>
           <div class="shot-grid">
             <figure>
-              <img class="shot" src="shots/dash-modal.jpg" width="1800" height="1250" alt="Project detail view with scope, team, dependencies and financials including cost savings, total annual value and payback.">
+              <button class="zoom" type="button" aria-haspopup="dialog"><img class="shot" src="shots/dash-modal.jpg" width="1800" height="1250" alt="Project detail view with scope, team, dependencies and financials including cost savings, total annual value and payback."></button>
               <figcaption>Project detail: scope, dependencies, and the financials the Lab uses to judge it.</figcaption>
             </figure>
             <figure>
-              <img class="shot" src="shots/dash-calendar.jpg" width="1800" height="1250" alt="Calendar tab showing projects on their next due dates, with an overdue item highlighted and an unscheduled project in a side panel.">
+              <button class="zoom" type="button" aria-haspopup="dialog"><img class="shot" src="shots/dash-calendar.jpg" width="1800" height="1250" alt="Calendar tab showing projects on their next due dates, with an overdue item highlighted and an unscheduled project in a side panel."></button>
               <figcaption>Calendar: drag a project to reschedule it. Unscheduled work waits in the side panel.</figcaption>
             </figure>
           </div>
@@ -690,11 +752,11 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
     <div class="lead-shot">
       <div class="phone-shots">
         <figure>
-          <img class="phone-shot" src="shots/homeflow-home.jpg" width="598" height="1300" alt="HomeFlow home screen in dark mode: surgery date, study timeline, Throne uroflow module with metric toggles, and an Apple Health summary.">
+          <button class="zoom" type="button" aria-haspopup="dialog"><img class="phone-shot" src="shots/homeflow-home.jpg" width="598" height="1300" alt="HomeFlow home screen in dark mode: surgery date, study timeline, Throne uroflow module with metric toggles, and an Apple Health summary."></button>
           <figcaption>Home screen I redesigned</figcaption>
         </figure>
         <figure>
-          <img class="phone-shot" src="shots/homeflow-signin.jpg" width="598" height="1300" alt="HomeFlow sign-in screen with email and password, Sign in with Apple, and Sign in with Google.">
+          <button class="zoom" type="button" aria-haspopup="dialog"><img class="phone-shot" src="shots/homeflow-signin.jpg" width="598" height="1300" alt="HomeFlow sign-in screen with email and password, Sign in with Apple, and Sign in with Google."></button>
           <figcaption>Sign-in I built</figcaption>
         </figure>
       </div>
@@ -853,5 +915,80 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 65ch; }
 <footer class="foot">
   <div class="wrap"><span>James Rhee</span><span>Screenshots use test data with placeholder names. No patient or real company data appears on this page.</span></div>
 </footer>
+<dialog class="lightbox" aria-label="Enlarged screenshot"><img alt=""></dialog>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Reveal figures once, staggering siblings in a row. */
+  const targets = document.querySelectorAll('.case-head, .case figure');
+  targets.forEach(el => {
+    el.classList.add('reveal');
+    const row = el.parentElement.closest('.shot-grid, .phone-shots');
+    if (row) el.style.setProperty('--d', [...row.children].indexOf(el) * 70 + 'ms');
+  });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    targets.forEach(el => io.observe(el));
+  } else targets.forEach(el => el.classList.add('in'));
+
+  /* Lightbox: the image grows out of the thumbnail and shrinks back into it. */
+  const box = document.querySelector('.lightbox');
+  const big = box.querySelector('img');
+  let thumb = null, anim = null, bd = null, closing = false;
+
+  const flip = (from, to) => {
+    const dx = from.left - to.left, dy = from.top - to.top, s = from.width / to.width;
+    return `translate(${dx}px, ${dy}px) scale(${s})`;
+  };
+  const visible = r => r.bottom > 0 && r.top < innerHeight;
+
+  function open(btn, viaKeyboard) {
+    thumb = btn.querySelector('img');
+    big.src = thumb.currentSrc || thumb.src;
+    big.alt = thumb.alt;
+    // Size it up front so the first frame of the animation is measured correctly, even before decode.
+    const nw = thumb.naturalWidth || +thumb.getAttribute('width'), nh = thumb.naturalHeight || +thumb.getAttribute('height');
+    const k = Math.min(Math.min(innerWidth * .94, 1800) / nw, innerHeight * .9 / nh, 1);
+    big.style.width = Math.round(nw * k) + 'px'; big.style.height = Math.round(nh * k) + 'px';
+    box.classList.toggle('is-phone', thumb.classList.contains('phone-shot'));
+    box.showModal();
+    if (viaKeyboard) return;               // keyboard actions are instant
+    const to = big.getBoundingClientRect(), from = thumb.getBoundingClientRect();
+    anim?.cancel();
+    if (reduce.matches) {
+      anim = big.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease' });
+    } else {
+      anim = big.animate([{ transform: flip(from, to) }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
+    }
+    bd?.cancel();
+    try { bd = box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out', pseudoElement: '::backdrop' }); } catch (_) {}
+  }
+
+  function close() {
+    if (closing || !box.open) return;
+    closing = true;
+    const to = big.getBoundingClientRect(), from = thumb.getBoundingClientRect();
+    const done = () => { box.close(); bd?.cancel(); closing = false; };
+    anim?.cancel();
+    // Exit is faster than enter. If the thumbnail has scrolled away, just fade.
+    anim = (!reduce.matches && visible(from))
+      ? big.animate([{ transform: 'none' }, { transform: flip(from, to) }], { duration: 260, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' })
+      : big.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: reduce.matches ? 'none' : 'scale(.97)' }], { duration: 180, easing: 'ease-out', fill: 'forwards' });
+    bd?.cancel();
+    try { bd = box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-out', fill: 'forwards', pseudoElement: '::backdrop' }); } catch (_) {}
+    const a = anim;
+    a.onfinish = () => { a.cancel(); done(); };
+  }
+
+  document.querySelectorAll('.zoom').forEach(btn =>
+    btn.addEventListener('click', e => open(btn, e.detail === 0)));
+  box.addEventListener('click', close);
+  box.addEventListener('close', () => { closing = false; thumb?.closest('.zoom')?.focus({ preventScroll: true }); });
+  // Escape uses the native, instant close.
+})();
+</script>
 </body>
 </html>
